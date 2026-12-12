@@ -1,0 +1,145 @@
+/* Button — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1). */
+.ds-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--spacing) * 2);
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
+  border: var(--border-width-thin) solid transparent;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: var(--text-body-1);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-normal);
+  background: var(--color-surface);
+  color: var(--color-text);
+  transition: background var(--duration-fast) var(--ease-standard);
+}
+
+.ds-button--primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.ds-button--secondary {
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.ds-button--outline {
+  background: transparent;
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+}
+
+.ds-button--tertiary {
+  background: transparent;
+  border-color: transparent;
+  color: var(--color-text);
+}
+
+.ds-button--primary:hover:not(:disabled) { background: var(--color-primary-hover); }
+.ds-button--primary:active:not(:disabled) { background: var(--color-primary-active); }
+
+.ds-button--l { min-height: calc(var(--spacing) * 10); }
+.ds-button--m { min-height: calc(var(--spacing) * 8); }
+.ds-button--s { min-height: calc(var(--spacing) * 7); }
+
+.ds-button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.ds-button:disabled,
+.ds-button[aria-disabled="true"] {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+/* ── Figma "Primary Buttons" (238:2153): Size=Full Width / Small ───────────── */
+
+/* Size=Full Width (238:2164): 520 wide frame → fills its container, py 14, 16pt Semibold. */
+.ds-button--full {
+  width: 100%;
+  padding: calc(var(--spacing) * 3.5) 0;
+  border-width: 0;
+  font-size: var(--text-type-body-copy-16pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-16pt-semibold);
+  line-height: normal;
+}
+
+/* Size=Small (238:2166): px 24 py 16, 13pt Semibold. */
+.ds-button--small {
+  padding: calc(var(--spacing) * 4) calc(var(--spacing) * 6);
+  border-width: 0;
+  font-size: var(--text-type-body-copy-13pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-13pt-semibold);
+  line-height: normal;
+}
+
+.ds-button--primary.ds-button--full,
+.ds-button--primary.ds-button--small {
+  color: var(--color-on-primary);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+/* State=Default — kit gradient tokens, exact Figma values. */
+.ds-button--primary.ds-button--full { background-image: var(--gradient-primary-buttons-5); }
+.ds-button--primary.ds-button--small { background-image: var(--gradient-primary-buttons-6); }
+
+/* State=Hover (238:2154 / 238:2156) */
+.ds-button--primary.ds-button--full:hover:not(:disabled):not(.ds-button--loading) {
+  background-image: var(--gradient-primary-buttons-1);
+}
+.ds-button--primary.ds-button--small:hover:not(:disabled):not(.ds-button--loading) {
+  background-image: var(--gradient-primary-buttons-2);
+}
+
+/* State=Pressed (238:2160 / 238:2162) — colour only; the width change is ignored (plan Q-04). */
+.ds-button--primary.ds-button--full:active:not(:disabled):not(.ds-button--loading) {
+  background-image: var(--gradient-primary-buttons-3);
+}
+.ds-button--primary.ds-button--small:active:not(:disabled):not(.ds-button--loading) {
+  background-image: var(--gradient-primary-buttons-4);
+}
+
+/* State=Focus (238:2180 / 238:2183): 2px inner border + 4px dark frame; radius 8 + 4 = 12. */
+.ds-button--primary.ds-button--full:focus-visible,
+.ds-button--primary.ds-button--small:focus-visible {
+  outline: none;
+  box-shadow:
+    inset 0 0 0 var(--border-width-thick) var(--color-focus-ring-inner),
+    0 0 0 var(--spacing) var(--color-focus-ring);
+}
+
+/* State=Disabled (238:2186 / 238:2158) and State=Loading (238:2168 / 238:2174) */
+.ds-button--primary.ds-button--full:disabled,
+.ds-button--primary.ds-button--small:disabled,
+.ds-button--primary.ds-button--full.ds-button--loading,
+.ds-button--primary.ds-button--small.ds-button--loading {
+  background-image: none;
+  background-color: var(--color-bg-disabled);
+  color: var(--color-on-primary);
+}
+
+.ds-button--loading { cursor: progress; }
+
+/* Loading: the dots take the label's line box (Figma: 19 high at 16pt, 16 high at 13pt). */
+.ds-button__dots {
+  display: inline-flex;
+  align-items: center;
+  height: 1lh;
+}
+
+.ds-button__dot { fill: currentColor; }
+.ds-button__dot--dim { fill: var(--color-loading-dot); }
+
+/* Label kept for screen readers while loading. */
+.ds-button__sr {
+  position: absolute;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}

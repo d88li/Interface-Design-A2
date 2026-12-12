@@ -1,0 +1,76 @@
+---
+kind: tokens
+revision: 2
+status: approved
+source_url: https://www.figma.com/design/oyqfXIYhbYimPGmpuYbfyR/Airbnb-UI-Kit--Community-?node-id=245-3518
+palette_hash: 14b2f3218e67b144da3e618d77ae3215a61683c1e0ec6cc5a7356897729897f4
+content_hash: 4bb67ab4416948a3524551f76fe5e4e7829f428c50ae2e502ca1b523b4806457
+open_questions: 0
+---
+# 학생 색 역할 제안
+
+학생 Figma 파일/노드·조회 시점: Airbnb UI Kit (Community), node 245:3518, imported 2026-11-19 via `pnpm ds:figma`.
+
+역할 선택의 근거와 학생이 결정할 질문:
+- Figma declares 20 color variables but no semantic roles, so every row below is an AI proposal based on the Figma names and values.
+- Figma has no yellow/amber color. `warning` reuses `error-02` until a warning color is added in Figma.
+- Figma has no darker primary step. `primary-hover` uses the other brand step (`primary-01`), and `primary-active` uses the darker pink `accent-02`.
+- `shade-01` (white) on `primary-02` is about 3.3:1, which is below 4.5:1 (G8 warning). Figma pairs these colors, so the pairing is kept.
+- Several roles share a primitive. `bg`, `surface`, `surface-raised` and `on-primary` all use white `shade-01` because the kit has a single white surface. `danger` and `warning` both use `error-02` (see above).
+
+<!-- token-mappings:start -->
+| 역할 | 학생 primitive | 가져온 Figma 노드 번호 (예: 0:1) | 원시 값 | 근거 |
+|---|---|---|---|---|
+| bg | shade-01 | 245:3518 | #FFFFFF | Page background is white (Shade 01) |
+| surface | shade-01 | 245:3518 | #FFFFFF | Cards/sheets are white in the kit; no separate surface step |
+| surface-raised | shade-01 | 245:3518 | #FFFFFF | Raised surfaces use white plus elevation shadow |
+| border | neutral-03 | 245:3518 | #DDDDDD | Light divider/border gray |
+| border-strong | neutral-06 | 245:3518 | #B0B0B0 | Darker gray for input outlines |
+| text | shade-02 | 245:3518 | #222222 | Darkest neutral (Shade 02) for body text |
+| text-secondary | neutral-07 | 245:3518 | #717171 | Mid gray for secondary text |
+| text-disabled | neutral-05 | 245:3518 | #C2C2C2 | Light gray for disabled text |
+| primary | primary-02 | 245:3518 | #FF385C | Main brand color (Primary 02) |
+| primary-hover | primary-01 | 245:3518 | #F6475F | Other brand step defined in Figma |
+| primary-active | accent-02 | 245:3518 | #D03660 | Darkest brand pink for pressed state |
+| on-primary | shade-01 | 245:3518 | #FFFFFF | White text on brand color (3.3:1, G8 warning) |
+| danger | error-02 | 245:3518 | #C13515 | Figma "Error 02" |
+| success | discounts | 245:3518 | #008A05 | Only green; used for discounts/positive |
+| warning | error-02 | 245:3518 | #C13515 | No yellow/amber in Figma — temporary reuse of Error 02 |
+| info | link | 245:3518 | #004CC4 | Only blue; Figma "Link" |
+| focus-ring | shade-02 | 238:2153 | #222222 | Primary Buttons Focus outer frame (238:2180/2183). Same value as text, different role (Button plan Q-02) |
+| focus-ring-inner | neutral-04 | 238:2153 | #D3D3D3 | Primary Buttons Focus inner 2px border (238:2181/2184) (Button plan Q-02) |
+| bg-disabled | neutral-03 | 238:2153 | #DDDDDD | Primary Buttons Disabled/Loading fill (238:2186/2158/2168/2174). Same value as border, different role (Button plan Q-02) |
+| loading-dot | neutral-02 | 238:2153 | #EBEBEB | First dot of the Loading ellipses asset (238:2168/2174) (Button plan Q-03) |
+<!-- token-mappings:end -->
+
+<!-- token-contrast:start -->
+Normal text needs 4.5:1; disabled text is exempt. Colors are never adjusted automatically.
+| Text | Background | Contrast | Result |
+|---|---|---|---|
+| text | bg | 15.91:1 | pass |
+| text | surface | 15.91:1 | pass |
+| text | surface-raised | 15.91:1 | pass |
+| text-secondary | bg | 4.88:1 | pass |
+| text-secondary | surface | 4.88:1 | pass |
+| text-secondary | surface-raised | 4.88:1 | pass |
+| text-disabled | bg | 1.78:1 | disabled (exempt) |
+| text-disabled | surface | 1.78:1 | disabled (exempt) |
+| text-disabled | surface-raised | 1.78:1 | disabled (exempt) |
+| on-primary | primary | 3.52:1 | warning |
+| on-primary | primary-hover | 3.51:1 | warning |
+| on-primary | primary-active | 4.80:1 | pass |
+| danger | bg | 5.54:1 | pass |
+| danger | surface | 5.54:1 | pass |
+| warning | bg | 5.54:1 | pass |
+| warning | surface | 5.54:1 | pass |
+| success | bg | 4.53:1 | pass |
+| success | surface | 4.53:1 | pass |
+| info | bg | 7.42:1 | pass |
+| info | surface | 7.42:1 | pass |
+<!-- token-contrast:end -->
+
+## 학생 검토
+
+- 질문에 대한 학생 결정과 선택 이유: student accepted the full recommended table, including warning → error-02 and the 3.3:1 on-primary contrast.
+- Q: Use the proposed role table (all 16 roles)? → A: Use these roles (AI proposal, chosen in chat)
+- Revision 2: Q: Button plan Q-02, how to name the focus ring, focus inner border and disabled fill colours? → A: Add 3 new roles: focus-ring, focus-ring-inner, bg-disabled (AI proposal, chosen in chat). Q: Button plan Q-03, add Loading? → A: Add loading prop, with role loading-dot → neutral-02 (AI proposal, chosen in chat).
