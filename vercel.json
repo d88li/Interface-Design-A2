@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
   "installCommand": "pnpm install --frozen-lockfile",
-  "buildCommand": "pnpm typecheck && pnpm ds:guard && pnpm web:build",
+  "buildCommand": "pnpm typecheck && pnpm ds:guard && if [ \"$DS_TARGET\" = storybook ]; then pnpm build-storybook -o dist; else pnpm web:build; fi",
   "outputDirectory": "dist",
   "rewrites": [
     {
