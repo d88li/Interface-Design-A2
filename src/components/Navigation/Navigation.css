@@ -14,6 +14,13 @@
   color: var(--color-text);
 }
 
+/* Sticky (revision 6): stays at the top and above the page (Card's heart layer is 1). */
+.ds-navigation--sticky {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
 .ds-navigation button {
   margin: 0;
   padding: 0;
@@ -29,6 +36,13 @@
   width: calc(var(--spacing) * 25.5);
   height: calc(var(--spacing) * 8);
   margin-top: calc(var(--spacing) * 5 - var(--border-width-thin));
+}
+
+/* Logo link (revision 5): fills the logo box; no look of its own. */
+.ds-navigation__logo-link {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .ds-navigation__logo img {

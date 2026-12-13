@@ -2,6 +2,10 @@ import { imageUrl } from "@/assets/images";
 import "./Navigation.css";
 
 export interface NavigationProps {
+  /** Where the logo goes (plan revision 5). Without it the logo is a plain picture. */
+  logoHref?: string;
+  /** Stick to the top of the page and stay above its content while scrolling (plan revision 6). */
+  sticky?: boolean;
   /** Called when the search pill (Anywhere · Any week · Add guests) is pressed. */
   onSearchClick?: () => void;
   /** Called when "Become a Host" is pressed. */
@@ -64,11 +68,20 @@ function AvatarIcon() {
   );
 }
 
-export function Navigation({ onSearchClick, onHostClick, onLanguageClick, onMenuClick }: NavigationProps) {
+export function Navigation({ logoHref, sticky = false, onSearchClick, onHostClick, onLanguageClick, onMenuClick }: NavigationProps) {
   const logo = imageUrl("navigation-logo");
   return (
-    <header className="ds-navigation" data-testid="ds-navigation">
-      <div className="ds-navigation__logo">{logo && <img src={logo} alt="Airbnb" />}</div>
+    <header className={sticky ? "ds-navigation ds-navigation--sticky" : "ds-navigation"} data-testid="ds-navigation">
+      <div className="ds-navigation__logo">
+        {logo &&
+          (logoHref ? (
+            <a className="ds-navigation__logo-link" href={logoHref}>
+              <img src={logo} alt="Airbnb" />
+            </a>
+          ) : (
+            <img src={logo} alt="Airbnb" />
+          ))}
+      </div>
 
       <button type="button" className="ds-navigation__search" onClick={onSearchClick}>
         <span className="ds-navigation__search-fields">

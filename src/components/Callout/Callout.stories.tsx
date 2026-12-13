@@ -37,3 +37,32 @@ export const PropertyHighlight: Story = {
     await expect(callout.contains(document.activeElement)).toBe(false);
   },
 };
+
+/** Figma 357:4728: clock icon. */
+export const Clock: Story = {
+  args: {
+    icon: "clock",
+    title: "This is a popular find.",
+    children: "Hope’s place on Airbnb is being browsed by other guests.",
+  },
+  // Figma frame width (357:4728 is 477 wide).
+  decorators: [(Story) => <div style={{ width: 477 }}><Story /></div>],
+  play: async ({ canvasElement }) => {
+    const callout = within(canvasElement).getByTestId("ds-callout");
+    await expect(callout).toHaveTextContent("This is a popular find.");
+    await expect(callout.querySelector("svg circle")).toHaveAttribute("r", "15.25");
+  },
+};
+
+/** Tag icon (my-assets/icons/Icon Tags.svg), as used on the Booking Confirmation page. */
+export const Tag: Story = {
+  args: {
+    icon: "tag",
+    title: "Get $200 USD in Airbnb credit after your stay",
+    children: undefined,
+  },
+  play: async ({ canvasElement }) => {
+    const callout = within(canvasElement).getByTestId("ds-callout");
+    await expect(callout.querySelector("svg")).toHaveAttribute("viewBox", "0 0 33 33");
+  },
+};

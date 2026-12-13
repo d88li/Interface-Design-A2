@@ -1,0 +1,623 @@
+{
+  "schemaVersion": 1,
+  "components": {
+    "Navigation": {
+      "reviewVersion": 2,
+      "reviewer": "Derica",
+      "source": {
+        "kind": "figma",
+        "ref": "https://www.figma.com/design/oyqfXIYhbYimPGmpuYbfyR/My-Copy---Airbnb-UI-Kit?node-id=8-297"
+      },
+      "scope": [
+        {
+          "props": {
+            "sticky": false
+          },
+          "states": [
+            "default",
+            "hover",
+            "focus"
+          ]
+        },
+        {
+          "props": {
+            "sticky": true
+          },
+          "states": [
+            "default",
+            "hover",
+            "focus"
+          ]
+        }
+      ],
+      "evidenceId": "Storybook: MainNavigation, Sticky; appearance:true, pointer:true, keyboard:true; ",
+      "reviewedAt": "2026-12-13T13:27:29.074Z",
+      "note": "",
+      "checklist": [
+        {
+          "id": "appearance",
+          "passed": true
+        },
+        {
+          "id": "pointer",
+          "passed": true
+        },
+        {
+          "id": "keyboard",
+          "passed": true
+        }
+      ],
+      "examples": [
+        {
+          "story": "MainNavigation",
+          "file": "src/components/Navigation/Navigation.stories.tsx",
+          "props": {
+            "sticky": false
+          }
+        },
+        {
+          "story": "Sticky",
+          "file": "src/components/Navigation/Navigation.stories.tsx",
+          "props": {
+            "sticky": true
+          }
+        }
+      ],
+      "behavior": {
+        "decision": "approved",
+        "codeHash": "72c7ac03e13242074e5ebeec326241263e9a9bde6d154974677a21d5b4e01a05",
+        "cssHash": "083e2d505164322344d4664a6863da57447fc6941876dfb0eb57153d4a33de40",
+        "dependencyHash": "2611252ccf63d660f41907dd2d034c933d46beccc607b4e827d6e02fe043e9e5"
+      },
+      "visual": {
+        "decision": "approved",
+        "tokensHash": "20d85a3118b01de0a8805672bc1930fa670f318921fe672add14c8bf959b6671"
+      }
+    },
+    "Tabs": {
+      "reviewVersion": 2,
+      "reviewer": "Derica",
+      "source": {
+        "kind": "figma",
+        "ref": "https://www.figma.com/design/oyqfXIYhbYimPGmpuYbfyR/My-Copy---Airbnb-UI-Kit?node-id=229-2085"
+      },
+      "scope": [
+        {
+          "props": {
+            "variant": "line",
+            "size": "md",
+            "orientation": "horizontal"
+          },
+          "states": [
+            "default",
+            "hover",
+            "active",
+            "focus"
+          ]
+        },
+        {
+          "props": {
+            "variant": "contained",
+            "size": "md",
+            "orientation": "horizontal"
+          },
+          "states": [
+            "default",
+            "hover",
+            "active",
+            "focus"
+          ]
+        },
+        {
+          "props": {
+            "variant": "line",
+            "size": "sm",
+            "orientation": "horizontal"
+          },
+          "states": [
+            "default",
+            "hover",
+            "active",
+            "focus"
+          ]
+        },
+        {
+          "props": {
+            "variant": "contained",
+            "size": "sm",
+            "orientation": "horizontal"
+          },
+          "states": [
+            "default",
+            "hover",
+            "active",
+            "focus"
+          ]
+        }
+      ],
+      "evidenceId": "Storybook: Line, FigmaStays, Contained, Matrix, Matrix, Matrix, Matrix; appearance:true, pointer:true, keyboard:true; ",
+      "reviewedAt": "2026-12-13T13:13:15.039Z",
+      "note": "",
+      "checklist": [
+        {
+          "id": "appearance",
+          "passed": true
+        },
+        {
+          "id": "pointer",
+          "passed": true
+        },
+        {
+          "id": "keyboard",
+          "passed": true
+        }
+      ],
+      "examples": [
+        {
+          "story": "Line",
+          "file": "src/components/Tabs/Tabs.stories.tsx",
+          "props": {
+            "variant": "line",
+            "size": "md",
+            "orientation": "horizontal"
+          }
+        },
+        {
+          "story": "FigmaStays",
+          "file": "src/components/Tabs/Tabs.stories.tsx",
+          "props": {
+            "variant": "line",
+            "size": "md",
+            "orientation": "horizontal"
+          }
+        },
+        {
+          "story": "Contained",
+          "file": "src/components/Tabs/Tabs.stories.tsx",
+          "props": {
+            "variant": "contained",
+            "size": "md",
+            "orientation": "horizontal"
+          }
+        },
+        {
+          "story": "Matrix",
+          "file": "src/components/Tabs/Tabs.stories.tsx",
+          "props": {
+            "variant": "line",
+            "size": "sm",
+            "orientation": "horizontal"
+          }
+        },
+        {
+          "story": "Matrix",
+          "file": "src/components/Tabs/Tabs.stories.tsx",
+          "props": {
+            "variant": "line",
+            "size": "md",
+            "orientation": "horizontal"
+          }
+        },
+        {
+          "story": "Matrix",
+          "file": "src/components/Tabs/Tabs.stories.tsx",
+          "props": {
+            "variant": "contained",
+            "size": "sm",
+            "orientation": "horizontal"
+          }
+        },
+        {
+          "story": "Matrix",
+          "file": "src/components/Tabs/Tabs.stories.tsx",
+          "props": {
+            "variant": "contained",
+            "size": "md",
+            "orientation": "horizontal"
+          }
+        }
+      ],
+      "behavior": {
+        "decision": "approved",
+        "codeHash": "17af55844dab84a292b5a4b3ea3587668bca8655d20a3e1cb3856d96a4963ba4",
+        "cssHash": "e8a4aeb98ea66fcc7dccceb7b2851a1087603daedf9bc84d2b371403b31af797",
+        "dependencyHash": "dcda0b203f9ec5f15cd91deb26aba4eb696a7919d711208c24901dd43cf83894"
+      },
+      "visual": {
+        "decision": "approved",
+        "tokensHash": "20d85a3118b01de0a8805672bc1930fa670f318921fe672add14c8bf959b6671"
+      }
+    },
+    "Card": {
+      "reviewVersion": 2,
+      "reviewer": "Derica",
+      "source": {
+        "kind": "figma",
+        "ref": "https://www.figma.com/design/oyqfXIYhbYimPGmpuYbfyR/My-Copy---Airbnb-UI-Kit?node-id=238-2494"
+      },
+      "scope": [
+        {
+          "props": {},
+          "states": [
+            "default",
+            "focus"
+          ]
+        },
+        {
+          "props": {
+            "cardType": "default"
+          },
+          "states": [
+            "default",
+            "focus"
+          ]
+        },
+        {
+          "props": {
+            "cardType": "sleep"
+          },
+          "states": [
+            "default",
+            "focus"
+          ]
+        },
+        {
+          "props": {
+            "cardType": "reservation",
+            "superhost": true
+          },
+          "states": [
+            "default",
+            "focus"
+          ]
+        }
+      ],
+      "evidenceId": "Storybook: Default, DefaultCard, SleepCard, ReservationCard; appearance:true, keyboard:true; ",
+      "reviewedAt": "2026-12-13T13:13:34.423Z",
+      "note": "",
+      "checklist": [
+        {
+          "id": "appearance",
+          "passed": true
+        },
+        {
+          "id": "keyboard",
+          "passed": true
+        }
+      ],
+      "examples": [
+        {
+          "story": "Default",
+          "file": "src/components/Card/Card.stories.tsx",
+          "props": {}
+        },
+        {
+          "story": "DefaultCard",
+          "file": "src/components/Card/Card.stories.tsx",
+          "props": {
+            "cardType": "default"
+          }
+        },
+        {
+          "story": "SleepCard",
+          "file": "src/components/Card/Card.stories.tsx",
+          "props": {
+            "cardType": "sleep"
+          }
+        },
+        {
+          "story": "ReservationCard",
+          "file": "src/components/Card/Card.stories.tsx",
+          "props": {
+            "cardType": "reservation",
+            "superhost": true
+          }
+        }
+      ],
+      "behavior": {
+        "decision": "approved",
+        "codeHash": "9ce694c42ca46d9528a752795aa4f04f045d88e84f20193740b00d30087b52d2",
+        "cssHash": "6c872a2c1d909eaed0cfb9fc87bef4cdae43207db48ee4910226ef08f86cda16",
+        "dependencyHash": "2611252ccf63d660f41907dd2d034c933d46beccc607b4e827d6e02fe043e9e5"
+      },
+      "visual": {
+        "decision": "approved",
+        "tokensHash": "20d85a3118b01de0a8805672bc1930fa670f318921fe672add14c8bf959b6671"
+      }
+    },
+    "BreadcrumbTrail": {
+      "reviewVersion": 2,
+      "reviewer": "Derica",
+      "source": {
+        "kind": "figma",
+        "ref": "https://www.figma.com/design/oyqfXIYhbYimPGmpuYbfyR/My-Copy---Airbnb-UI-Kit?node-id=409-5181"
+      },
+      "scope": [
+        {
+          "props": {},
+          "states": [
+            "default",
+            "focus"
+          ]
+        }
+      ],
+      "evidenceId": "Storybook: Default, Focus; appearance:true, keyboard:true; ",
+      "reviewedAt": "2026-12-13T13:14:10.172Z",
+      "note": "",
+      "checklist": [
+        {
+          "id": "appearance",
+          "passed": true
+        },
+        {
+          "id": "keyboard",
+          "passed": true
+        }
+      ],
+      "examples": [
+        {
+          "story": "Default",
+          "file": "src/components/BreadcrumbTrail/BreadcrumbTrail.stories.tsx",
+          "props": {}
+        },
+        {
+          "story": "Focus",
+          "file": "src/components/BreadcrumbTrail/BreadcrumbTrail.stories.tsx",
+          "props": {}
+        }
+      ],
+      "behavior": {
+        "decision": "approved",
+        "codeHash": "06d9bfc52d733aaa4a3263a2319712218061f6b6346607f0110cec57146e0291",
+        "cssHash": "8cf0c3e9d0cb1a7997b8224bb764c3b3a104b1d5718def15b3c063bc9448cf61",
+        "dependencyHash": "46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de"
+      },
+      "visual": {
+        "decision": "approved",
+        "tokensHash": "20d85a3118b01de0a8805672bc1930fa670f318921fe672add14c8bf959b6671"
+      }
+    },
+    "DiscountCallout": {
+      "reviewVersion": 2,
+      "reviewer": "Derica",
+      "source": {
+        "kind": "figma",
+        "ref": "https://www.figma.com/design/oyqfXIYhbYimPGmpuYbfyR/My-Copy---Airbnb-UI-Kit?node-id=409-5182"
+      },
+      "scope": [
+        {
+          "props": {},
+          "states": [
+            "default",
+            "static"
+          ]
+        }
+      ],
+      "evidenceId": "Storybook: Default; appearance:true; ",
+      "reviewedAt": "2026-12-13T13:14:28.462Z",
+      "note": "",
+      "checklist": [
+        {
+          "id": "appearance",
+          "passed": true
+        }
+      ],
+      "examples": [
+        {
+          "story": "Default",
+          "file": "src/components/DiscountCallout/DiscountCallout.stories.tsx",
+          "props": {}
+        }
+      ],
+      "behavior": {
+        "decision": "approved",
+        "codeHash": "af2705699d69e295ce1083ce886ca0d37f3737d534b89a387af7afeed3085074",
+        "cssHash": "db8b61ad95d65e2216b284cc525faf351609bc6dc39b385b930d674920d93367",
+        "dependencyHash": "46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de"
+      },
+      "visual": {
+        "decision": "approved",
+        "tokensHash": "20d85a3118b01de0a8805672bc1930fa670f318921fe672add14c8bf959b6671"
+      }
+    },
+    "PaymentCard": {
+      "reviewVersion": 2,
+      "reviewer": "Derica",
+      "source": {
+        "kind": "figma",
+        "ref": "https://www.figma.com/design/oyqfXIYhbYimPGmpuYbfyR/My-Copy---Airbnb-UI-Kit?node-id=406-5138"
+      },
+      "scope": [
+        {
+          "props": {
+            "appearance": "raised"
+          },
+          "states": [
+            "default",
+            "static"
+          ]
+        },
+        {
+          "props": {
+            "appearance": "outlined"
+          },
+          "states": [
+            "default",
+            "static"
+          ]
+        }
+      ],
+      "evidenceId": "Storybook: ChooseWhenToPay, Outlined; appearance:true; ",
+      "reviewedAt": "2026-12-13T13:14:48.270Z",
+      "note": "",
+      "checklist": [
+        {
+          "id": "appearance",
+          "passed": true
+        }
+      ],
+      "examples": [
+        {
+          "story": "ChooseWhenToPay",
+          "file": "src/components/PaymentCard/PaymentCard.stories.tsx",
+          "props": {
+            "appearance": "raised"
+          }
+        },
+        {
+          "story": "Outlined",
+          "file": "src/components/PaymentCard/PaymentCard.stories.tsx",
+          "props": {
+            "appearance": "outlined"
+          }
+        }
+      ],
+      "behavior": {
+        "decision": "approved",
+        "codeHash": "3bcedeb036253651f02861f9e1618ee29d49a8c6dbcfc257ff4b9d7b4d811913",
+        "cssHash": "7a13e7d1acfb95a05f8935042621172db43191a0b4e4534b93a4442c76d6fdc7",
+        "dependencyHash": "647e4b3504396d2199ca0ab86c8d5e9e8c8c3a1b751c3d03cf9e7c678d684a28"
+      },
+      "visual": {
+        "decision": "approved",
+        "tokensHash": "20d85a3118b01de0a8805672bc1930fa670f318921fe672add14c8bf959b6671"
+      }
+    },
+    "Callout": {
+      "reviewVersion": 2,
+      "reviewer": "Derica",
+      "source": {
+        "kind": "figma",
+        "ref": "https://www.figma.com/design/oyqfXIYhbYimPGmpuYbfyR/My-Copy---Airbnb-UI-Kit?node-id=235-2640"
+      },
+      "scope": [
+        {
+          "props": {
+            "icon": "diamond"
+          },
+          "states": [
+            "default",
+            "static"
+          ]
+        },
+        {
+          "props": {
+            "icon": "clock"
+          },
+          "states": [
+            "default",
+            "static"
+          ]
+        },
+        {
+          "props": {
+            "icon": "tag"
+          },
+          "states": [
+            "default",
+            "static"
+          ]
+        }
+      ],
+      "evidenceId": "Storybook: PropertyHighlight, Clock, Tag; appearance:true; ",
+      "reviewedAt": "2026-12-13T13:15:00.312Z",
+      "note": "",
+      "checklist": [
+        {
+          "id": "appearance",
+          "passed": true
+        }
+      ],
+      "examples": [
+        {
+          "story": "PropertyHighlight",
+          "file": "src/components/Callout/Callout.stories.tsx",
+          "props": {
+            "icon": "diamond"
+          }
+        },
+        {
+          "story": "Clock",
+          "file": "src/components/Callout/Callout.stories.tsx",
+          "props": {
+            "icon": "clock"
+          }
+        },
+        {
+          "story": "Tag",
+          "file": "src/components/Callout/Callout.stories.tsx",
+          "props": {
+            "icon": "tag"
+          }
+        }
+      ],
+      "behavior": {
+        "decision": "approved",
+        "codeHash": "c12b36d2aca92a4b284c5a3a4d7cc0273bbe37d382f57d0e2a4a166c38c9c90e",
+        "cssHash": "86247e1c1b6ed362aa51f60a7122732fbfdbfd125f60376407aa18dd397a5f9a",
+        "dependencyHash": "46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de"
+      },
+      "visual": {
+        "decision": "approved",
+        "tokensHash": "20d85a3118b01de0a8805672bc1930fa670f318921fe672add14c8bf959b6671"
+      }
+    }
+  },
+  "history": [
+    {
+      "component": "Navigation",
+      "record": {
+        "reviewVersion": 2,
+        "reviewer": "Derica",
+        "source": {
+          "kind": "figma",
+          "ref": "https://www.figma.com/design/oyqfXIYhbYimPGmpuYbfyR/My-Copy---Airbnb-UI-Kit?node-id=8-297"
+        },
+        "scope": [
+          {
+            "props": {},
+            "states": [
+              "default",
+              "hover",
+              "focus"
+            ]
+          }
+        ],
+        "evidenceId": "Storybook: MainNavigation; appearance:true, pointer:true, keyboard:true; ",
+        "reviewedAt": "2026-12-13T13:11:49.961Z",
+        "note": "",
+        "checklist": [
+          {
+            "id": "appearance",
+            "passed": true
+          },
+          {
+            "id": "pointer",
+            "passed": true
+          },
+          {
+            "id": "keyboard",
+            "passed": true
+          }
+        ],
+        "examples": [
+          {
+            "story": "MainNavigation",
+            "file": "src/components/Navigation/Navigation.stories.tsx",
+            "props": {}
+          }
+        ],
+        "behavior": {
+          "decision": "approved",
+          "codeHash": "bcb67f3a97b3edff9d3655f6ed3e1b78a8e5c0f1e10ed0ce4bd25a872a039627",
+          "cssHash": "578aaa9038a4731963008b6386549b46330384121dcec195f29c1098c863fa63",
+          "dependencyHash": "2611252ccf63d660f41907dd2d034c933d46beccc607b4e827d6e02fe043e9e5"
+        },
+        "visual": {
+          "decision": "approved",
+          "tokensHash": "20d85a3118b01de0a8805672bc1930fa670f318921fe672add14c8bf959b6671"
+        }
+      }
+    }
+  ]
+}

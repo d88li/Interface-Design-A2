@@ -2,13 +2,14 @@
   "$comment": "scripts/figma-tokens.mjs 가 Figma MCP 로 가져온 변수. 손으로 고치지 말고 다시 가져온다. 우리 쪽 정의는 .ds/source.json.",
   "schema_version": "1.0",
   "file_key": "oyqfXIYhbYimPGmpuYbfyR",
-  "imported_at": "2026-12-13T08:13:23.691Z",
+  "imported_at": "2026-12-13T12:21:34.306Z",
   "nodes": [
     "245:3518",
     "238:2153",
     "245:3517",
     "8:297",
-    "238:2420"
+    "238:2420",
+    "406:5138"
   ],
   "collections": [
     {
@@ -159,6 +160,27 @@
           "type": "COLOR",
           "value": "#D3D3D3",
           "figmaName": "Neutral 04"
+        },
+        {
+          "id": "figma-colors/shades/shade-02---5%",
+          "name": "colors/shades/shade-02---5%",
+          "type": "COLOR",
+          "value": "#2222220D",
+          "figmaName": "Colors/Shades/Shade 02 - 5%"
+        },
+        {
+          "id": "figma-colors/neutrals/neutral-07",
+          "name": "colors/neutrals/neutral-07",
+          "type": "COLOR",
+          "value": "#717171",
+          "figmaName": "Colors/Neutrals/Neutral 07"
+        },
+        {
+          "id": "figma-colors/shades/shade-01",
+          "name": "colors/shades/shade-01",
+          "type": "COLOR",
+          "value": "#FFFFFF",
+          "figmaName": "Colors/Shades/Shade 01"
         }
       ]
     },
@@ -171,6 +193,41 @@
         }
       ],
       "variables": [
+        {
+          "id": "figma-100",
+          "name": "100",
+          "type": "FLOAT",
+          "value": 4,
+          "figmaName": "100"
+        },
+        {
+          "id": "figma-300",
+          "name": "300",
+          "type": "FLOAT",
+          "value": 12,
+          "figmaName": "300"
+        },
+        {
+          "id": "figma-400",
+          "name": "400",
+          "type": "FLOAT",
+          "value": 16,
+          "figmaName": "400"
+        },
+        {
+          "id": "figma-600",
+          "name": "600",
+          "type": "FLOAT",
+          "value": 24,
+          "figmaName": "600"
+        },
+        {
+          "id": "figma-800",
+          "name": "800",
+          "type": "FLOAT",
+          "value": 32,
+          "figmaName": "800"
+        },
         {
           "id": "figma-shadow-search",
           "name": "shadow-search",
@@ -667,6 +724,11 @@
     }
   ],
   "raw": {
+    "100": "4",
+    "300": "12",
+    "400": "16",
+    "600": "24",
+    "800": "32",
     "Shade 01": "#FFFFFF",
     "Neutral 03": "#DDDDDD",
     "Neutral 07": "#717171",
@@ -707,6 +769,9 @@
     "Header/22pt Regular": "Font(family: \"SF Pro\", style: Regular, size: 22, weight: 400, lineHeight: 100, letterSpacing: 0)",
     "Header/22pt Semibold": "Font(family: \"SF Pro\", style: Semibold, size: 22, weight: 590, lineHeight: 100, letterSpacing: 0)",
     "Shadow Search": "Effect(type: DROP_SHADOW, color: #0000000A, offset: (0, 4), radius: 4, spread: 0)",
-    "Elevation 03": "Effect(type: DROP_SHADOW, color: #0000001F, offset: (0, 6), radius: 16, spread: 0)"
+    "Elevation 03": "Effect(type: DROP_SHADOW, color: #0000001F, offset: (0, 6), radius: 16, spread: 0)",
+    "Colors/Shades/Shade 02 - 5%": "#2222220d",
+    "Colors/Neutrals/Neutral 07": "#717171",
+    "Colors/Shades/Shade 01": "#ffffff"
   }
 }

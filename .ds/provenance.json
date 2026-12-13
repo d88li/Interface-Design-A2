@@ -1,7 +1,7 @@
 {
   "level": "L2a",
-  "sourceHash": "3a2e6747eb31af64",
-  "generatedAt": "2026-12-13T08:13:23.748Z",
+  "sourceHash": "61a662c81663eaba",
+  "generatedAt": "2026-12-13T12:51:07.371Z",
   "ownership": {
     "tokenValue": "figma",
     "tokenName": "figma",
@@ -327,6 +327,21 @@
       "confidence": 1,
       "reason": "학생 Figma의 정확한 원시 색"
     },
+    "COLOR:colors-shades-shade-02-5": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "학생 Figma의 정확한 원시 색"
+    },
+    "COLOR:colors-neutrals-neutral-07": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "학생 Figma의 정확한 원시 색"
+    },
+    "COLOR:colors-shades-shade-01": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "학생 Figma의 정확한 원시 색"
+    },
     "RADIUS:md": {
       "source": "declared",
       "confidence": 1,
@@ -343,6 +358,31 @@
       "reason": "기존/가져온 비색상 layout 값"
     },
     "BORDER_WIDTH:thin": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "기존/가져온 비색상 layout 값"
+    },
+    "RADIUS:100": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "기존/가져온 비색상 layout 값"
+    },
+    "RADIUS:300": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "기존/가져온 비색상 layout 값"
+    },
+    "RADIUS:400": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "기존/가져온 비색상 layout 값"
+    },
+    "RADIUS:600": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "기존/가져온 비색상 layout 값"
+    },
+    "RADIUS:800": {
       "source": "declared",
       "confidence": 1,
       "reason": "기존/가져온 비색상 layout 값"
@@ -958,6 +998,26 @@
       "reason": ".ds/semantic.json 에서 사람이 지정"
     },
     "COLOR:icon-accent-stroke": {
+      "source": "human",
+      "confidence": 1,
+      "reason": ".ds/semantic.json 에서 사람이 지정"
+    },
+    "COLOR:divider-subtle": {
+      "source": "human",
+      "confidence": 1,
+      "reason": ".ds/semantic.json 에서 사람이 지정"
+    },
+    "COLOR:link-accent": {
+      "source": "human",
+      "confidence": 1,
+      "reason": ".ds/semantic.json 에서 사람이 지정"
+    },
+    "COLOR:callout-accent-bg": {
+      "source": "human",
+      "confidence": 1,
+      "reason": ".ds/semantic.json 에서 사람이 지정"
+    },
+    "COLOR:border-card": {
       "source": "human",
       "confidence": 1,
       "reason": ".ds/semantic.json 에서 사람이 지정"

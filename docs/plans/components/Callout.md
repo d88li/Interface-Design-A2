@@ -1,7 +1,7 @@
 ---
 kind: component
 component: Callout
-revision: 1
+revision: 2
 status: approved
 source_kind: figma
 source_url: https://www.figma.com/design/oyqfXIYhbYimPGmpuYbfyR/My-Copy---Airbnb-UI-Kit?node-id=235-2640
@@ -10,6 +10,40 @@ open_questions: 0
 ---
 
 # Component plan: Callout (Figma "Callouts", Property 1=Property Highlight)
+
+
+## Revision 2 — more Callout icons (clock, tag)
+
+Revision 1 (diamond, Property Highlight 235:2640) is unchanged and built.
+
+- Request (2026-12-13): the Booking Confirmation page needs a callout with a tag icon and one with a clock icon (my-docs specs task T003). Links sent: 357:4728 (clock) and 357:4704 (tag).
+- Read: 357:4728 by the kit reader (facts `node_modules/.cache/ds-figma/facts-oyqfXIYhbYimPGmpuYbfyR-357-4728.md`). It is an instance of the same Callouts part: same box, padding, gap, text styles; the icon comes from the inner "Callout Icons" component (I357:4728;235:2614;235:2609). Figma icon asset `7bd7269a….svg`, 32×32.
+- 357:4704 was **not read**: the kit reader reports it as a big frame or a whole page, not one part. The user's file `my-assets/icons/Icon Tags.svg` (33×33 viewBox, colours #D03660, #F6D7DF, white) exists but its Figma source was not confirmed (Q-06).
+
+### R2 change
+
+| Item | Value | Code |
+|---|---|---|
+| New prop `icon` | `"diamond"` (default, today's icon) \| `"clock"` \| `"tag"` | picks the inline SVG; box, text and layout unchanged |
+| Clock icon (357:4728) | 32×32: circle r15.25 white fill, 1.5 stroke #D03660; quarter-to-full sector #F6D7DF; hand path 1.5 stroke #D03660 | paths copied as they are |
+| Tag icon (`my-assets/icons/Icon Tags.svg`, Q-06) | 33×33 drawing: two tag outlines white fill, 1 stroke #D03660; inner fill #F6D7DF; hole circle r1.3, 1.25 stroke #D03660 | paths copied as they are; drawn in the same 32×32 icon box (its 33 viewBox scaled to fit) |
+
+### R2 colours
+
+| Element | Figma value | Role | Note |
+|---|---|---|---|
+| Clock/tag strokes | #D03660 (Accent 02) | `--color-icon-accent-stroke` | existing role, same use |
+| Clock sector, tag fill | #F6D7DF (Accent 01) | `--color-icon-accent-fill` | existing role, same use |
+| Clock face, tag body fill | #FFFFFF | `--color-surface` | Q-07 |
+
+- Approved revision: 2 ("Approve revision 2", chosen in chat 2026-12-13).
+
+### R2 questions
+
+| ID | Question | Options | Answer | Status |
+|---|---|---|---|---|
+| Q-06 | Tag icon source: 357:4704 could not be read as one part. | A) Use `my-assets/icons/Icon Tags.svg` as the Figma export. B) Send the link to the Callout part with the tag icon first. | Q → A: use my Icon Tags.svg (chosen in chat) | answered |
+| Q-07 | The white inside the clock face and tag body: which role? | A) `--color-surface` (the callout's own white surface, so the icon face matches its box). B) New role `icon-accent-bg` → shade-01 (colour plan revision 11). | Q → A: `--color-surface` (chosen in chat) | answered |
 
 ## 1. Request and rules applied
 

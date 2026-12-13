@@ -1,0 +1,61 @@
+/* BreadcrumbTrail — Figma "Bread crumb" (409:5181). Semantic/layout tokens only.
+   Pink text and arrows use link-accent (plan Q-04 A). No hover look: Figma has none. */
+.ds-breadcrumbtrail {
+  color: var(--color-link-accent);
+}
+
+/* Items in a row, 8 apart. */
+.ds-breadcrumbtrail__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Label and arrow, 4 apart. */
+.ds-breadcrumbtrail__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing);
+}
+
+/* Body Copy / 14pt Semibold */
+.ds-breadcrumbtrail__label {
+  font-family: var(--font-type-body-copy-14pt-semibold);
+  font-size: var(--text-type-body-copy-14pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-14pt-semibold);
+  line-height: normal;
+  white-space: nowrap;
+  color: inherit;
+}
+
+.ds-breadcrumbtrail__control {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Keyboard focus: the same ring as Link, drawn outside the layout. */
+.ds-breadcrumbtrail__control:focus-visible { outline: none; }
+
+.ds-breadcrumbtrail__control:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--spacing) * -0.5);
+  border: calc(var(--spacing) * 0.5) solid var(--color-focus-ring);
+  border-radius: var(--spacing);
+  pointer-events: none;
+}
+
+.ds-breadcrumbtrail__arrow {
+  flex: none;
+  display: block;
+}

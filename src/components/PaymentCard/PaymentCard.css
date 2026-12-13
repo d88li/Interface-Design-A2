@@ -1,0 +1,90 @@
+/* PaymentCard — Figma "Payment card" (406:5138). Semantic/layout tokens only.
+   Shadow is Elevation 03 and "More Info" keeps the Link's own colour (plan Q-04 B, Q-03 B). */
+.ds-paymentcard {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 4);
+  padding: calc(var(--spacing) * 6);
+  color: var(--color-text);
+  line-height: normal;
+}
+
+/* Raised (406:5138): white, radius 12, Elevation 03. */
+.ds-paymentcard--raised {
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-elevation-03);
+}
+
+/* Outlined (357:4723, 357:4725; plan revision 2): grey border, radius 16, no fill, no shadow. */
+.ds-paymentcard--outlined {
+  border: var(--border-width-thin) solid var(--color-border-card);
+  border-radius: var(--radius-400);
+  background: transparent;
+}
+
+/* "1. Choose when to pay": a numbered list item, text indented 24 with the number before it. */
+.ds-paymentcard__title {
+  margin: 0;
+  padding: 0;
+  list-style: decimal outside;
+  font-family: var(--font-type-body-copy-16pt-semibold);
+  font-size: var(--text-type-body-copy-16pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-16pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-16pt-semibold);
+}
+
+.ds-paymentcard__title li {
+  margin-inline-start: calc(var(--spacing) * 6);
+}
+
+/* Option row: text left, radio right, faint divider below. */
+.ds-paymentcard__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--spacing) * 8);
+  padding-bottom: calc(var(--spacing) * 4);
+  border-bottom: var(--border-width-thin) solid var(--color-divider-subtle);
+}
+
+.ds-paymentcard__option--detailed { align-items: flex-start; }
+
+.ds-paymentcard__option-text {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2);
+}
+
+.ds-paymentcard__label {
+  font-family: var(--font-type-body-copy-14pt-regular);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-14pt-regular);
+  cursor: pointer;
+}
+
+.ds-paymentcard__details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing);
+}
+
+.ds-paymentcard__description {
+  margin: 0;
+  font-family: var(--font-type-body-copy-12pt-regular);
+  font-size: var(--text-type-body-copy-12pt-regular);
+  font-weight: var(--font-weight-type-body-copy-12pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-12pt-regular);
+  color: var(--color-text-secondary);
+}
+
+/* "Next" sits at the bottom right. */
+.ds-paymentcard__action {
+  display: flex;
+  justify-content: flex-end;
+}

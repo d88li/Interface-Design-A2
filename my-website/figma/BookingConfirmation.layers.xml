@@ -1,0 +1,33 @@
+Currently selected nodes:
+- 409:5182: Discount Callout
+
+
+<frame id="344:2500" name="Booking Confirmation" x="1520" y="2284" width="1440" height="1024">
+  <instance id="344:2501" name="Navigation" x="0" y="0" width="1440" height="81" />
+  <frame id="357:4787" name="Frame 71" x="192" y="133" width="1056" height="733">
+    <symbol id="409:5181" name="Bread crumb" x="0" y="0" width="271" height="17" />
+    <frame id="357:4700" name="Frame 70" x="0" y="33" width="1056" height="700">
+      <text id="357:4701" name="Confirm and pay" x="0" y="0" width="1056" height="26" />
+      <frame id="357:4702" name="Frame 66" x="0" y="73" width="1056" height="627">
+        <frame id="357:4703" name="Frame 70" x="0" y="0" width="451" height="544">
+          <symbol id="409:5182" name="Discount Callout" x="0" y="0" width="451" height="48" />
+          <frame id="357:4707" name="Frame 63" x="0" y="80" width="451" height="464">
+            <symbol id="406:5138" name="Payment card" x="0" y="0" width="451" height="278" />
+            <frame id="357:4723" name="Frame 61" x="0" y="302" width="451" height="69">
+              <text id="357:4724" name="Add a payment method" x="25" y="25" width="206" height="19" />
+            </frame>
+            <frame id="357:4725" name="Frame 62" x="0" y="395" width="451" height="69">
+              <text id="357:4726" name="Review your reservation" x="25" y="25" width="213" height="19" />
+            </frame>
+          </frame>
+        </frame>
+        <frame id="357:4727" name="Frame 67" x="579" y="0" width="477" height="627">
+          <instance id="357:4728" name="Callouts" x="0" y="0" width="477" height="86" />
+          <instance id="357:4729" name="Card" x="0" y="118" width="477" height="509" />
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+</frame>
+IMPORTANT: After you call this tool, you MUST call get_design_context if trying to implement the design, since this tool only returns metadata. If you do not call get_design_context, the agent will not be able to implement the design.
+IMPORTANT: Inform the user that

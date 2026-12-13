@@ -15,6 +15,7 @@ const meta = {
     docs: { description: { component: "Main site navigation: logo, search pill, Become a Host, language and menu buttons." } },
   },
   args: {
+    logoHref: "#home",
     onSearchClick: fn(),
     onHostClick: fn(),
     onLanguageClick: fn(),
@@ -33,7 +34,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Figma Type= Main Navigation (8:297). Each button calls its own callback; Tab moves search → host → language → menu. */
+/** Figma Type= Main Navigation (8:297). The logo links home; each button calls its own callback; Tab moves logo → search → host → language → menu. */
 export const MainNavigation: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
@@ -54,7 +55,12 @@ export const MainNavigation: Story = {
     await userEvent.click(menu);
     await expect(args.onMenuClick).toHaveBeenCalledTimes(1);
 
+    const logo = canvas.getByRole("link", { name: "Airbnb" });
+    await expect(logo).toHaveAttribute("href", "#home");
+
     (document.activeElement as HTMLElement | null)?.blur();
+    await userEvent.tab();
+    await expect(logo).toHaveFocus();
     await userEvent.tab();
     await expect(search).toHaveFocus();
     await userEvent.tab();
@@ -65,5 +71,27 @@ export const MainNavigation: Story = {
     await expect(menu).toHaveFocus();
     // Leave the canvas in the Figma default look (no focus outline).
     menu.blur();
+  },
+};
+
+/** Revision 6: the bar sticks to the top of a tall page and stays above positioned content while scrolling. */
+export const Sticky: Story = {
+  args: { sticky: true },
+  parameters: { layout: "fullscreen" },
+  render: (args) => (
+    <div>
+      <Navigation {...args} />
+      <div data-testid="scroll-content" style={{ position: "relative", height: 2000 }} />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const bar = canvas.getByTestId("ds-navigation");
+    window.scrollTo(0, 600);
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    await expect(Math.round(bar.getBoundingClientRect().top)).toBe(0);
+    const hit = document.elementFromPoint(20, 10);
+    await expect(bar.contains(hit)).toBe(true);
+    window.scrollTo(0, 0);
   },
 };

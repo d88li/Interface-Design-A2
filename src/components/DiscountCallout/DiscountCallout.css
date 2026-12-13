@@ -1,0 +1,34 @@
+/* DiscountCallout — Figma "Discount Callout" (409:5182). Semantic/layout tokens only. */
+.ds-discountcallout {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 4);
+  width: 100%;
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
+  border-radius: var(--radius-lg);
+  background: var(--color-callout-accent-bg);
+  color: var(--color-text);
+}
+
+.ds-discountcallout__icon {
+  flex: none;
+  display: block;
+  width: calc(var(--spacing) * 8);
+  height: calc(var(--spacing) * 8);
+}
+
+.ds-discountcallout__icon-face { fill: var(--color-surface); }
+.ds-discountcallout__icon-fill { fill: var(--color-icon-accent-fill); }
+.ds-discountcallout__icon-stroke { stroke: var(--color-icon-accent-stroke); }
+
+/* Body Copy / 14pt Semibold */
+.ds-discountcallout__text {
+  margin: 0;
+  min-width: 0;
+  font-family: var(--font-type-body-copy-14pt-semibold);
+  font-size: var(--text-type-body-copy-14pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-14pt-semibold);
+  line-height: normal;
+}

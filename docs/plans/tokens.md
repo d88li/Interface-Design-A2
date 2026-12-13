@@ -1,10 +1,10 @@
 ---
 kind: tokens
-revision: 10
+revision: 12
 status: approved
 source_url: https://www.figma.com/design/oyqfXIYhbYimPGmpuYbfyR/Airbnb-UI-Kit--Community-?node-id=245-3518
-palette_hash: 14b2f3218e67b144da3e618d77ae3215a61683c1e0ec6cc5a7356897729897f4
-content_hash: b7ab4584b3e1212a7e89bbfd8c4557a2d8fa6238a094244a5548cf4410e21036
+palette_hash: 3b360f66eb5e362645eb0247d4db02d2493ae3d668330c2b4e1408f1add41013
+content_hash: ab0e99e79d87bb51d62dce5a4b992ed88d68e869b9d0a89f1bcc391e0028fb39
 open_questions: 0
 ---
 # 학생 색 역할 제안
@@ -53,6 +53,10 @@ open_questions: 0
 | on-secondary | shade-01 | 245:3518 | #FFFFFF | Secondary Buttons label and loading dots 2–3 on the dark fill (238:2224, 238:2231). Button plan Q-06 |
 | icon-accent-fill | accent-01 | 245:3518 | #F6D7DF | Callout "Callout Icons" diamond upper facet fill (235:2614 in 235:2640). Callout plan Q-03 |
 | icon-accent-stroke | accent-02 | 245:3518 | #D03660 | Callout "Callout Icons" diamond strokes (235:2614 in 235:2640). Same value as primary-active, different role. Callout plan Q-03 |
+| divider-subtle | colors-shades-shade-02-5 | 406:5138 | #2222220D | Payment card dividers below each option (357:4709, 357:4714), Figma variable "Colors/Shades/Shade 02 - 5%". PaymentCard plan Q-05 |
+| link-accent | accent-02 | 245:3518 | #D03660 | Bread crumb (409:5181) labels and chevrons, Figma variable "Accent 02". Same value as primary-active, different role. Breadcrumb plan Q-04 |
+| callout-accent-bg | accent-01 | 245:3518 | #F6D7DF | Discount Callout (409:5182) box fill, Figma variable "Colors/Accents/Accent 01". Same value as icon-accent-fill, different role. DiscountCallout plan Q-03 |
+| border-card | neutral-04 | 238:2153 | #D3D3D3 | Outlined payment cards 2 and 3 border (357:4723, 357:4725), Figma variable "Colors/Neutrals/Neutral 04". Same value as focus-ring-inner, different role. PaymentCard plan Q-09 |
 <!-- token-mappings:end -->
 
 <!-- token-contrast:start -->

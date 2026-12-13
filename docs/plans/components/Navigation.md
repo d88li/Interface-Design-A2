@@ -1,7 +1,7 @@
 ---
 kind: component
 component: Navigation
-revision: 4
+revision: 6
 status: approved
 source_kind: figma
 source_url: https://www.figma.com/design/oyqfXIYhbYimPGmpuYbfyR/My-Copy---Airbnb-UI-Kit?node-id=8-297
@@ -10,6 +10,47 @@ open_questions: 0
 ---
 
 # Component plan: Navigation
+
+## Revision 6 — the bar can stick to the top
+
+Revisions 1–5 are unchanged and built.
+
+- Request (2026-12-13): website specs FR-004 "The navigation search box MUST stay at the top of the page in the same position (sticky)", on Home and Booking Confirmation.
+- Problem found while planning the pages: a page may make its section sticky (`position: sticky`) but may not give it a layer (`z-index` is not a page layout property). Tested in Chromium 2026-12-13: with a sticky bar and no layer, a later positioned box (like a Card picture or heart) covers the bar while scrolling (`elementFromPoint` at the bar returned the picture).
+- Figma 8:297 draws the bar only; it has no sticky or scrolled state. The look does not change.
+
+### R6 change
+
+| Item | Value | Code |
+|---|---|---|
+| New prop `sticky?: boolean` | default `false` (today's behaviour) | adds `ds-navigation--sticky`: `position: sticky; top: 0; z-index: 10` (above Card's heart layer, z-index 1) |
+| Page use | the page section that holds the bar uses `display: contents`, so the bar sticks to the page, not to its own section | page layout only |
+| Look, keyboard, links | unchanged | — |
+| Story | new `Sticky` story: the bar stays at the top after scrolling a tall page; `play` checks it is still the top element at its place | — |
+
+No new colours, icons or assets. No open questions.
+
+- Approved revision: 6 ("Approve revision 6", chosen in chat 2026-12-13).
+
+## Revision 5 — the logo links to Home
+
+Revision 4 (look, four buttons, hover) is unchanged and built.
+
+- Request (2026-12-13): website specs FR-005 "The navigation logo MUST go to /"; answer "1a: Navigation revision 5 makes the logo a real link" (chosen in chat).
+- Figma 8:297 draws the logo as a picture with no link state, hover or focus (revision 1 facts).
+
+### R5 change
+
+| Item | Value | Code |
+|---|---|---|
+| New prop `logoHref?: string` | an address, e.g. `/` | when set, the logo picture is wrapped in `<a href={logoHref}>`; its name is the picture's alt "Airbnb". Without it the logo stays a plain picture (today's behaviour) |
+| Look | unchanged: 102×32 at the same place | the link fills the logo box; no hover look (none in Figma) |
+| Keyboard | Tab: logo link first, then search → Host → globe → menu | browser's default focus outline, like the other Navigation buttons (no invented focus style) |
+| Story | Default story gets `logoHref`; `play` checks the link's `href` and that Tab reaches it first | — |
+
+No new colours, icons or assets. No open questions.
+
+- Approved revision: 5 ("Approve revision 5", chosen in chat 2026-12-13).
 
 ## 1. Request and rules applied
 

@@ -39,3 +39,5 @@
 
 .ds-callout__icon-fill { fill: var(--color-icon-accent-fill); }
 .ds-callout__icon-stroke { stroke: var(--color-icon-accent-stroke); }
+/* White face of the clock and tag icons: the callout's own surface (Callout plan Q-07). */
+.ds-callout__icon-face { fill: var(--color-surface); }

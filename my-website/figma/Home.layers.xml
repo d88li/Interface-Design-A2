@@ -1,0 +1,179 @@
+<frame id="344:2462" name="Home" x="40" y="2284" width="1440" height="2391">
+  <instance id="344:2463" name="Navigation" x="0" y="0" width="1440" height="81" />
+  <frame id="357:4829" name="Frame 83" x="0" y="145" width="1324" height="1677">
+    <frame id="357:4788" name="Frame 72" x="128" y="0" width="1106" height="277">
+      <text id="352:3323" name="Inspiration for future getaways" x="0" y="0" width="1106" height="26" />
+      <frame id="355:3644" name="Frame 20" x="0" y="50" width="1106" height="227">
+        <frame id="355:3614" name="Frame 15" x="0" y="0" width="545" height="33.000003814697266">
+          <instance id="355:3615" name="Underline Tabs" x="0" y="0" width="51" height="33.000003814697266" />
+          <instance id="355:3616" name="Underline Tabs" x="75" y="0" width="50" height="33.000003814697266" />
+          <instance id="355:3617" name="Underline Tabs" x="149" y="0" width="47" height="33.000003814697266" />
+          <instance id="355:3618" name="Underline Tabs" x="220" y="0" width="39" height="33.000003814697266" />
+          <instance id="355:3619" name="Underline Tabs" x="283" y="0" width="69" height="33.000003814697266" />
+          <instance id="355:3620" name="Underline Tabs" x="376" y="0" width="62" height="33.000003814697266" />
+          <instance id="355:3621" name="Underline Tabs" x="462" y="0" width="83" height="33.000003814697266" />
+        </frame>
+        <frame id="355:3613" name="Frame 19" x="0" y="65" width="1106" height="162">
+          <frame id="355:3602" name="Frame 16" x="0" y="0" width="1106" height="38">
+            <frame id="354:3514" name="Frame 1" x="0" y="0" width="131" height="38">
+              <text id="353:3445" name="Rome" x="0" y="0" width="131" height="17" />
+              <text id="353:3448" name="Vacation Rentals" x="0" y="21" width="131" height="17" />
+            </frame>
+            <frame id="354:3523" name="Frame 4" x="195" y="0" width="131" height="38">
+              <text id="354:3524" name="Whistler" x="0" y="0" width="131" height="17" />
+              <text id="354:3525" name="Vacation Rentals" x="0" y="21" width="110" height="17" />
+            </frame>
+            <frame id="354:3535" name="Frame 7" x="390" y="0" width="131" height="38">
+              <text id="354:3536" name="Vancouver Island" x="0" y="0" width="118" height="17" />
+              <text id="354:3537" name="Vacation Rentals" x="0" y="21" width="110" height="17" />
+            </frame>
+            <frame id="354:3547" name="Frame 10" x="585" y="0" width="131" height="38">
+              <text id="354:3548" name="Shinjuku" x="0" y="0" width="60" height="17" />
+              <text id="354:3549" name="Villa rentals" x="0" y="21" width="77" height="17" />
+            </frame>
+            <frame id="357:4789" name="Frame 14" x="780" y="0" width="131" height="38">
+              <text id="357:4790" name="London" x="0" y="0" width="51" height="17" />
+              <text id="357:4791" name="Monthly Rentals" x="0" y="21" width="106" height="17" />
+            </frame>
+            <frame id="354:3559" name="Frame 13" x="975" y="0" width="131" height="38">
+              <text id="354:3560" name="Pickering" x="0" y="0" width="65" height="17" />
+              <text id="354:3561" name="Pet-friendly rentals" x="0" y="21" width="127" height="17" />
+            </frame>
+          </frame>
+          <frame id="355:3603" name="Frame 17" x="0" y="62" width="1106" height="38">
+            <frame id="354:3515" name="Frame 2" x="0" y="0" width="131" height="38">
+              <text id="354:3516" name="New York City" x="0" y="0" width="131" height="17" />
+              <text id="354:3517" name="Monthly Rentals" x="0" y="21" width="131" height="17" />
+            </frame>
+            <frame id="354:3527" name="Frame 5" x="195" y="0" width="131" height="38">
+              <text id="354:3528" name="Bracebridge" x="0" y="0" width="131" height="17" />
+              <text id="354:3529" name="Vacation Rentals" x="0" y="21" width="110" height="17" />
+            </frame>
+            <frame id="354:3539" name="Frame 8" x="390" y="0" width="131" height="38">
+              <text id="354:3540" name="Ajax" x="0" y="0" width="30" height="17" />
+              <text id="354:3541" name="Pet-friendly Rentals" x="0" y="21" width="131" height="17" />
+            </frame>
+            <frame id="354:3551" name="Frame 11" x="585" y="0" width="131" height="38">
+              <text id="354:3552" name="Barcelona" x="0" y="0" width="69" height="17" />
+              <text id="354:3553" name="Condo Rentals" x="0" y="21" width="97" height="17" />
+            </frame>
+            <frame id="357:4793" name="Frame 15" x="780" y="0" width="131" height="38">
+              <text id="357:4794" name="Fernie" x="0" y="0" width="44" height="17" />
+              <text id="357:4795" name="Monthly Rentals" x="0" y="21" width="106" height="17" />
+            </frame>
+            <frame id="354:3563" name="Frame 14" x="975" y="0" width="131" height="38">
+              <text id="354:3564" name="Saint John" x="0" y="0" width="73" height="17" />
+              <text id="354:3565" name="Apartment Rentals" x="0" y="21" width="123" height="17" />
+            </frame>
+          </frame>
+          <frame id="355:3612" name="Frame 18" x="0" y="124" width="1106" height="38">
+            <frame id="354:3519" name="Frame 3" x="0" y="0" width="131" height="38">
+              <text id="354:3520" name="Boston" x="0" y="0" width="131" height="17" />
+              <text id="354:3521" name="Pet-friendly Rentals" x="0" y="21" width="131" height="17" />
+            </frame>
+            <frame id="354:3531" name="Frame 6" x="195" y="0" width="131" height="38">
+              <text id="354:3532" name="Tokyo" x="0" y="0" width="131" height="17" />
+              <text id="354:3533" name="Vacation Rentals" x="0" y="21" width="110" height="17" />
+            </frame>
+            <frame id="354:3543" name="Frame 9" x="390" y="0" width="131" height="38">
+              <text id="354:3544" name="Regina" x="0" y="0" width="131" height="17" />
+              <text id="354:3545" name="Vacation Rentals" x="0" y="21" width="110" height="17" />
+            </frame>
+            <frame id="354:3555" name="Frame 12" x="585" y="0" width="131" height="38">
+              <text id="354:3556" name="Los Angeles" x="0" y="0" width="84" height="17" />
+              <text id="354:3557" name="Apartment rentals" x="0" y="21" width="119" height="17" />
+            </frame>
+            <frame id="357:4797" name="Frame 22" x="780" y="0" width="131" height="38">
+              <text id="357:4798" name="Las Vegas" x="0" y="0" width="70" height="17" />
+              <text id="357:4799" name="Villa Rentals" x="0" y="21" width="81" height="17" />
+            </frame>
+            <frame id="355:3645" name="Frame 21" x="975" y="10.5" width="131" height="17">
+              <instance id="355:3606" name="Links" x="0" y="0" width="97" height="17" />
+            </frame>
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+    <frame id="357:4828" name="Frame 82" x="128" y="357" width="1260" height="1320">
+      <frame id="357:4825" name="Frame 79" x="0" y="0" width="1260" height="437">
+        <frame id="357:4808" name="Frame 74" x="0" y="0" width="1184" height="26">
+          <text id="344:2538" name="Last Viewed" x="0" y="0" width="125" height="26" />
+          <instance id="357:4802" name="Links" x="1087" y="4.5" width="97" height="17" />
+        </frame>
+        <frame id="357:4801" name="Frame 73" x="0" y="50" width="1260" height="387">
+          <instance id="352:2541" name="Card" x="0" y="0" width="303" height="387" />
+          <instance id="352:2733" name="Card" x="319" y="0" width="303" height="387" />
+          <instance id="352:2974" name="Card" x="638" y="0" width="303" height="387" />
+          <instance id="352:2997" name="Card" x="957" y="0" width="303" height="387" />
+        </frame>
+      </frame>
+      <frame id="357:4826" name="Frame 80" x="0" y="501" width="1260" height="318">
+        <frame id="357:4815" name="Frame 75" x="0" y="0" width="1184" height="26">
+          <text id="352:3020" name="Explore experiences near you" x="0" y="0" width="300" height="26" />
+          <instance id="357:4809" name="Links" x="1087" y="4.5" width="97" height="17" />
+        </frame>
+        <frame id="357:4823" name="Frame 77" x="0" y="50" width="1260" height="268">
+          <instance id="352:3211" name="Card" x="0" y="0" width="319" height="268" />
+          <instance id="352:3216" name="Card" x="335" y="0" width="319" height="268" />
+          <instance id="352:3221" name="Card" x="670" y="0" width="319" height="268" />
+          <instance id="352:3226" name="Card" x="1005" y="0" width="319" height="268" />
+        </frame>
+      </frame>
+      <frame id="357:4827" name="Frame 81" x="0" y="883" width="1260" height="437">
+        <frame id="357:4822" name="Frame 76" x="0" y="0" width="1184" height="26">
+          <text id="345:2539" name="Homes near you" x="0" y="0" width="166" height="26" />
+          <instance id="357:4816" name="Links" x="1087" y="4.5" width="97" height="17" />
+        </frame>
+        <frame id="357:4824" name="Frame 78" x="0" y="50" width="1260" height="387">
+          <instance id="352:3231" name="Card" x="0" y="0" width="303" height="387" />
+          <instance id="352:3254" name="Card" x="319" y="0" width="303" height="387" />
+          <instance id="352:3277" name="Card" x="638" y="0" width="303" height="387" />
+          <instance id="352:3300" name="Card" x="957" y="0" width="303" height="387" />
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+  <frame id="357:4871" name="Frame 91" x="0" y="1886" width="1440" height="505">
+    <frame id="357:4872" name="Frame 87" x="128" y="0" width="196" height="297">
+      <instance id="357:4873" name="Links" x="0" y="0" width="83" height="17" />
+      <frame id="357:4874" name="Frame 84" x="0" y="41" width="196" height="256">
+        <text id="357:4875" name="Help Centre" x="0" y="0" width="196" height="16" />
+        <text id="357:4876" name="Get help with a safety issue" x="0" y="40" width="196" height="16" />
+        <text id="357:4877" name="AirCover" x="0" y="80" width="196" height="16" />
+        <text id="357:4878" name="Anti-discrimination" x="0" y="120" width="196" height="16" />
+        <text id="357:4879" name="Disability support" x="0" y="160" width="196" height="16" />
+        <text id="357:4880" name="Cancellation options" x="0" y="200" width="196" height="16" />
+        <text id="357:4881" name="Report neighbourhood concern" x="0" y="240" width="196" height="16" />
+      </frame>
+    </frame>
+    <frame id="357:4882" name="Frame 88" x="643" y="0" width="149" height="377">
+      <text id="357:4883" name="Hosting" x="0" y="0" width="149" height="17" />
+      <frame id="357:4884" name="Frame 85" x="0" y="41" width="149" height="336">
+        <text id="357:4885" name="Airbnb your home" x="0" y="0" width="149" height="16" />
+        <text id="357:4886" name="Airbnb your hotel" x="0" y="40" width="149" height="16" />
+        <text id="357:4887" name="Airbnb your experience" x="0" y="80" width="149" height="16" />
+        <text id="357:4888" name="Airbnb your service" x="0" y="120" width="149" height="16" />
+        <text id="357:4889" name="AirCover for Hosts" x="0" y="160" width="149" height="16" />
+        <text id="357:4890" name="Hosting resources" x="0" y="200" width="149" height="16" />
+        <text id="357:4891" name="Community Centre" x="0" y="240" width="149" height="16" />
+        <text id="357:4892" name="Hosting responsibly" x="0" y="280" width="149" height="16" />
+        <text id="357:4893" name="Join a free hosting class" x="0" y="320" width="149" height="16" />
+      </frame>
+    </frame>
+    <frame id="357:4894" name="Frame 89" x="1111" y="0" width="201" height="337">
+      <instance id="357:4895" name="Links" x="0" y="0" width="83" height="17" />
+      <frame id="357:4896" name="Frame 86" x="0" y="41" width="201" height="296">
+        <text id="357:4897" name="2026 Summer Release" x="0" y="0" width="201" height="16" />
+        <text id="357:4898" name="Newsroom" x="0" y="40" width="201" height="16" />
+        <text id="357:4899" name="Careers" x="0" y="80" width="201" height="16" />
+        <text id="357:4900" name="Investors" x="0" y="120" width="201" height="16" />
+        <text id="357:4901" name="Gift cards" x="0" y="160" width="201" height="16" />
+        <text id="357:4902" name="Refer a friend to try experiences" x="0" y="200" width="201" height="16" />
+        <text id="357:4903" name="Refer a friend to try services" x="0" y="240" width="201" height="16" />
+        <text id="357:4904" name="Airbnb.org emergency stays" x="0" y="280" width="201" height="16" />
+      </frame>
+    </frame>
+  </frame>
+</frame>
+IMPORTANT: After you call this tool, you MUST call get_design_context if trying to implement the design, since this tool only returns metadata. If you do not call get_design_context, the agent will not be able to implement the design.
+IMPORTANT: Inform the user that
