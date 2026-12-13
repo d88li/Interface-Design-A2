@@ -1,7 +1,7 @@
 {
   "level": "L2a",
-  "sourceHash": "6cdfe8a5a39e9f91",
-  "generatedAt": "2026-12-13T06:57:46.753Z",
+  "sourceHash": "3a2e6747eb31af64",
+  "generatedAt": "2026-12-13T08:13:23.748Z",
   "ownership": {
     "tokenValue": "figma",
     "tokenName": "figma",
@@ -348,6 +348,11 @@
       "reason": "기존/가져온 비색상 layout 값"
     },
     "SHADOW:search": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "기존/가져온 비색상 layout 값"
+    },
+    "SHADOW:elevation-03": {
       "source": "declared",
       "confidence": 1,
       "reason": "기존/가져온 비색상 layout 값"
@@ -933,6 +938,26 @@
       "reason": ".ds/semantic.json 에서 사람이 지정"
     },
     "COLOR:control-active": {
+      "source": "human",
+      "confidence": 1,
+      "reason": ".ds/semantic.json 에서 사람이 지정"
+    },
+    "COLOR:secondary": {
+      "source": "human",
+      "confidence": 1,
+      "reason": ".ds/semantic.json 에서 사람이 지정"
+    },
+    "COLOR:on-secondary": {
+      "source": "human",
+      "confidence": 1,
+      "reason": ".ds/semantic.json 에서 사람이 지정"
+    },
+    "COLOR:icon-accent-fill": {
+      "source": "human",
+      "confidence": 1,
+      "reason": ".ds/semantic.json 에서 사람이 지정"
+    },
+    "COLOR:icon-accent-stroke": {
       "source": "human",
       "confidence": 1,
       "reason": ".ds/semantic.json 에서 사람이 지정"

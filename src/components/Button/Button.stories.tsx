@@ -171,6 +171,66 @@ export const PrimaryLoading: Story = {
   },
 };
 
+const SECONDARY_BUTTONS_URL = "https://www.figma.com/design/oyqfXIYhbYimPGmpuYbfyR/My-Copy---Airbnb-UI-Kit?node-id=238-2188";
+
+/** Figma 238:2223 Secondary Buttons State=Default, Size=Small. Hover and Pressed look the same in Figma. */
+export const SecondarySmall: Story = {
+  args: { variant: "secondary", size: "small" },
+  parameters: { design: { type: "figma", url: SECONDARY_BUTTONS_URL } },
+  play: async ({ args, canvasElement }) => {
+    const button = within(canvasElement).getByTestId("ds-button");
+    await expect(button).toHaveStyle({ backgroundColor: "rgb(34, 34, 34)", color: "rgb(255, 255, 255)" });
+    await userEvent.click(button);
+    await expect(args.onClick).toHaveBeenCalledTimes(1);
+    button.blur(); // leave the canvas showing State=Default, not Focus
+  },
+};
+
+/** Figma 238:2253 Secondary Buttons State=Focus — reached with the keyboard (Tab). */
+export const FocusSecondary: Story = {
+  args: { variant: "secondary", size: "small" },
+  parameters: { controls: { disable: true }, design: { type: "figma", url: SECONDARY_BUTTONS_URL } },
+  play: async ({ args, canvasElement }) => {
+    const button = within(canvasElement).getByTestId("ds-button");
+    await userEvent.tab();
+    await expect(button).toHaveFocus();
+    await expect(button).toHaveStyle({
+      boxShadow: "rgb(211, 211, 211) 0px 0px 0px 2px inset, rgb(34, 34, 34) 0px 0px 0px 4px",
+    });
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onClick).toHaveBeenCalledTimes(1);
+  },
+};
+
+/** Figma 238:2229 Secondary Buttons State=Disabled. */
+export const SecondaryDisabled: Story = {
+  args: { variant: "secondary", size: "small", disabled: true },
+  parameters: { controls: { disable: true }, design: { type: "figma", url: SECONDARY_BUTTONS_URL } },
+  play: async ({ args, canvasElement }) => {
+    const button = within(canvasElement).getByTestId("ds-button");
+    await expect(button).toBeDisabled();
+    await expect(button).toHaveStyle({ backgroundColor: "rgb(221, 221, 221)", color: "rgb(255, 255, 255)" });
+    await userEvent.click(button);
+    await expect(args.onClick).not.toHaveBeenCalled();
+  },
+};
+
+/** Figma 238:2231 Secondary Buttons State=Loading — dark fill with the dots. */
+export const SecondaryLoading: Story = {
+  args: { variant: "secondary", size: "small", loading: true },
+  parameters: { controls: { disable: true }, design: { type: "figma", url: SECONDARY_BUTTONS_URL } },
+  play: async ({ args, canvasElement }) => {
+    const button = within(canvasElement).getByTestId("ds-button");
+    await expect(button).toHaveAttribute("aria-busy", "true");
+    await expect(button).toHaveAccessibleName("Button");
+    await expect(button).toHaveStyle({ backgroundColor: "rgb(34, 34, 34)" });
+    await expect(button.querySelectorAll("circle")).toHaveLength(3);
+    await userEvent.click(button);
+    await expect(args.onClick).not.toHaveBeenCalled();
+    button.blur(); // leave the canvas showing State=Loading, not Focus
+  },
+};
+
 /* Figma 의 State variant(hover, pressed, disabled)는 prop 이 아니다.
    코드에서는 CSS 의사클래스(:hover/:active/:focus-visible)와 disabled 속성이 처리한다.
    실제 상호작용과 어긋나지 않도록 story 로 고정하지 않는다. */

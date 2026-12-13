@@ -2,12 +2,13 @@
   "$comment": "scripts/figma-tokens.mjs 가 Figma MCP 로 가져온 변수. 손으로 고치지 말고 다시 가져온다. 우리 쪽 정의는 .ds/source.json.",
   "schema_version": "1.0",
   "file_key": "oyqfXIYhbYimPGmpuYbfyR",
-  "imported_at": "2026-12-13T05:13:23.816Z",
+  "imported_at": "2026-12-13T08:13:23.691Z",
   "nodes": [
     "245:3518",
     "238:2153",
     "245:3517",
-    "8:297"
+    "8:297",
+    "238:2420"
   ],
   "collections": [
     {
@@ -177,6 +178,14 @@
           "category": "SHADOW",
           "value": "0px 4px 4px 0px #0000000A",
           "figmaName": "Shadow Search"
+        },
+        {
+          "id": "figma-elevation-03",
+          "name": "elevation-03",
+          "type": "STRING",
+          "category": "SHADOW",
+          "value": "0px 6px 16px 0px #0000001F",
+          "figmaName": "Elevation 03"
         },
         {
           "id": "figma-gradient-primary-buttons-1",
@@ -584,6 +593,11 @@
         "name": "shadow-search",
         "raw": "Effect(type: DROP_SHADOW, color: #0000000A, offset: (0, 4), radius: 4, spread: 0)",
         "value": "0px 4px 4px 0px #0000000A"
+      },
+      {
+        "name": "elevation-03",
+        "raw": "Effect(type: DROP_SHADOW, color: #0000001F, offset: (0, 6), radius: 16, spread: 0)",
+        "value": "0px 6px 16px 0px #0000001F"
       }
     ],
     "review": []
@@ -692,6 +706,7 @@
     "Body Copy/18pt Medium": "Font(family: \"SF Pro\", style: Medium, size: 18, weight: 510, lineHeight: 24, letterSpacing: 0)",
     "Header/22pt Regular": "Font(family: \"SF Pro\", style: Regular, size: 22, weight: 400, lineHeight: 100, letterSpacing: 0)",
     "Header/22pt Semibold": "Font(family: \"SF Pro\", style: Semibold, size: 22, weight: 590, lineHeight: 100, letterSpacing: 0)",
-    "Shadow Search": "Effect(type: DROP_SHADOW, color: #0000000A, offset: (0, 4), radius: 4, spread: 0)"
+    "Shadow Search": "Effect(type: DROP_SHADOW, color: #0000000A, offset: (0, 4), radius: 4, spread: 0)",
+    "Elevation 03": "Effect(type: DROP_SHADOW, color: #0000001F, offset: (0, 6), radius: 16, spread: 0)"
   }
 }

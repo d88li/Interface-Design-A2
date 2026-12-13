@@ -169,3 +169,190 @@
   position: absolute;
   inset: 0;
 }
+
+/* ── Figma Card type = Reservation Confirmation Card (238:2420). Card plan revision 2. ──
+   Every vertical gap in Figma is 24, so the card is one column with a 24 gap. */
+.ds-card--reservation {
+  box-sizing: border-box;
+  /* Hugs its content, never wider than its container (plan revision 3). */
+  width: max-content;
+  max-width: 100%;
+  gap: calc(var(--spacing) * 6);
+  /* Figma draws the border inside the 24 padding. */
+  padding: calc(var(--spacing) * 6 - var(--border-width-thin));
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-elevation-03);
+  color: var(--color-text);
+  line-height: normal;
+}
+
+.ds-card--reservation p,
+.ds-card--reservation h3,
+.ds-card--reservation dl,
+.ds-card--reservation dd {
+  margin: 0;
+}
+
+/* Listing row: 124×106 picture, 12 gap, text column the picture's height. */
+.ds-card__listing {
+  display: flex;
+  gap: calc(var(--spacing) * 3);
+}
+
+.ds-card__media--thumb {
+  flex: none;
+  width: calc(var(--spacing) * 31);
+  height: calc(var(--spacing) * 26.5);
+}
+
+.ds-card__listing-info {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ds-card__listing-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing);
+}
+
+.ds-card__listing-type {
+  font-family: var(--font-type-body-copy-12pt-regular);
+  font-size: var(--text-type-body-copy-12pt-regular);
+  font-weight: var(--font-weight-type-body-copy-12pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-12pt-regular);
+  color: var(--color-text-secondary);
+}
+
+.ds-card__listing-title,
+.ds-card__listing-meta,
+.ds-card__protection {
+  font-family: var(--font-type-body-copy-14pt-regular);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-14pt-regular);
+}
+
+/* Rating · Superhost: 4 inside each group, 8 around the dot. */
+.ds-card__listing-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  color: var(--color-text);
+}
+
+.ds-card__review,
+.ds-card__superhost {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing);
+}
+
+.ds-card--reservation .ds-card__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing);
+}
+
+.ds-card__muted,
+.ds-card__protection {
+  color: var(--color-text-placeholder);
+}
+
+.ds-card__meta-dot {
+  flex: none;
+  color: var(--color-text-placeholder);
+}
+
+/* Superhost badge: 16 box (white), picture 12×15 at 2, 0.5, cropped as in Figma. */
+.ds-card__badge {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+  background: var(--color-surface);
+}
+
+.ds-card__badge-image {
+  position: absolute;
+  left: calc(var(--spacing) * 0.5 - var(--spacing) * 3 * 0.2079);
+  top: calc(var(--spacing) * 0.125 - var(--spacing) * 3.75 * 0.1053);
+  width: calc(var(--spacing) * 3 * 1.4825);
+  height: calc(var(--spacing) * 3.75 * 1.2105);
+  max-width: none;
+}
+
+/* Divider: a 1px line that takes no height, like Figma's zero-height line. */
+.ds-card__divider {
+  height: 0;
+  margin: 0;
+  margin-top: calc(var(--border-width-thin) * -1);
+  border: 0;
+  border-top: var(--border-width-thin) solid var(--color-border);
+}
+
+/* Protection row: logo at the top, text 1 lower (Figma 178 / 179). */
+.ds-card__protection {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing);
+}
+
+.ds-card__protection > span {
+  padding-top: calc(var(--spacing) * 0.25);
+}
+
+.ds-card__aircover { flex: none; }
+.ds-card__aircover-ink { fill: var(--color-text); }
+.ds-card__aircover-brand { fill: var(--color-primary); }
+
+.ds-card__section-title {
+  font-family: var(--font-type-header-22pt-semibold);
+  font-size: var(--text-type-header-22pt-semibold);
+  font-weight: var(--font-weight-type-header-22pt-semibold);
+  letter-spacing: var(--tracking-type-header-22pt-semibold);
+}
+
+.ds-card__prices {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 4);
+}
+
+.ds-card__price-line,
+.ds-card__total {
+  display: flex;
+  justify-content: space-between;
+  gap: calc(var(--spacing) * 4);
+}
+
+.ds-card__price-label {
+  font-family: var(--font-type-body-copy-16pt-regular-underlined);
+  font-size: var(--text-type-body-copy-16pt-regular-underlined);
+  font-weight: var(--font-weight-type-body-copy-16pt-regular-underlined);
+  letter-spacing: var(--tracking-type-body-copy-16pt-regular-underlined);
+  text-decoration: underline;
+  text-decoration-skip-ink: none;
+}
+
+.ds-card__price-value {
+  font-family: var(--font-type-body-copy-16pt-regular);
+  font-size: var(--text-type-body-copy-16pt-regular);
+  font-weight: var(--font-weight-type-body-copy-16pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-16pt-regular);
+  text-align: right;
+}
+
+.ds-card__total {
+  font-family: var(--font-type-body-copy-16pt-semibold);
+  font-size: var(--text-type-body-copy-16pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-16pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-16pt-semibold);
+}

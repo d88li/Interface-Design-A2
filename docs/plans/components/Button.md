@@ -1,7 +1,7 @@
 ---
 kind: component
 component: Button
-revision: 1
+revision: 3
 status: approved
 source_kind: figma
 source_url: https://www.figma.com/design/oyqfXIYhbYimPGmpuYbfyR/Airbnb-UI-Kit--Community-?node-id=238-2153
@@ -9,7 +9,70 @@ facts_complete: true
 open_questions: 0
 ---
 
-# Button — variant="primary" (Figma "Primary Buttons")
+# Button — variant="primary" (Figma "Primary Buttons") and variant="secondary" (Figma "Secondary Buttons")
+
+## Revision 3 — secondary colours at every size (Q-08)
+
+- User report (2026-12-13): "The secondary button's fill is not black like it's meant to be. And it has a stroke, which it shouldn't." Cause: revision 2 restyled only `size="small"`; at `l`/`m`/`s` (stories Secondary, Matrix) secondary kept the starter look (white fill, 1px #DDDDDD border).
+- Change: `variant="secondary"` at `l`, `m`, `s` and `small` uses the Figma secondary colours: fill `--color-secondary`, label `--color-on-secondary`, no visible border; focus ring as 238:2253; disabled fill `--color-bg-disabled` with `--color-on-primary` label; loading keeps the dark fill. Hover/Pressed: no change (Q-05). Each size keeps its own height, padding and type. `size="full"` is unchanged (not read, Q-07).
+
+## Revision 2 — secondary (Figma "Secondary Buttons", 238:2188)
+
+Revision 1 (primary) is unchanged and already built. Revision 2 adds only the secondary look.
+
+- Request (2026-12-13): "Build the secondary button component" from 6 links: 238:2223 Default, 238:2225 Hover, 238:2227 Pressed, 238:2253 Focus, 238:2231 Loading, 238:2229 Disabled (all Size=Small, Icon=Off).
+- Read: kit facts files `node_modules/.cache/ds-figma/facts-oyqfXIYhbYimPGmpuYbfyR-238-22{23,25,27,29,31,53}.md`, Figma screenshots of 238:2225, 238:2227, 238:2229, 238:2231, 238:2253, metadata of the set 238:2188, loading asset `5c2779ecc0e928af567ec6764dec9d42bd1b7399.svg`.
+- Same role as the existing `Button` `variant="secondary"`, with the same Figma property names as primary (State, Size = Full Width / Small, Icon). So: restyle `variant="secondary"` at `size="full"` / `size="small"`, the same way revision 1 did for primary. `secondary` at l/m/s keeps today's look. No new props.
+- The set also has Size=Full Width (238:2189, 2191, 2193, 2195, 2197, 2237) and Icon=On variants (238:2203, 2209, 2215, 2221, 2240, 2247). These were not linked or read in detail; Q-07 A: Small only, so secondary Full Width keeps today's generic look. Icon=On stays out, as for primary.
+
+### R2 states (Size=Small, Icon=Off)
+
+| Node | Event / state | Figma values | Code | Confirmed |
+|---|---|---|---|---|
+| 238:2223 Default | rest | 91×48, px 24 py 16, radius 8, fill #222222, text #FFFFFF 13pt Semibold | `.ds-button--secondary.ds-button--small` | facts |
+| 238:2225 Hover | pointer over | **same as Default** (fill #222222; screenshot identical) | no visual change | Q-05 A |
+| 238:2227 Pressed | pointer down | **same as Default**, size unchanged 91×48 | no visual change | Q-05 A |
+| 238:2253 Focus | keyboard focus | 99×56: 4px #222222 frame, radius 12, inner button with 2px #D3D3D3 border, fill #222222 | `:focus-visible`, same box-shadow ring as primary | facts |
+| 238:2229 Disabled | `disabled` | fill #DDDDDD, text #FFFFFF | `:disabled` | facts |
+| 238:2231 Loading | `loading` | 84×48, **fill stays #222222**, label replaced by the 36×8 dots (#EBEBEB, white, white) in a 16-high box | existing `loading` prop, dark fill kept | facts |
+
+### R2 colours
+
+| Element | Figma value | Primitive | Semantic role | Note |
+|---|---|---|---|---|
+| Fill (Default/Hover/Pressed/Focus/Loading) | #222222 | shade-02 | `--color-secondary` **new** (Q-06) | same value as `--color-text`, `--color-control-active`, `--color-focus-ring`, but none of them is a button fill role |
+| Label text, dots 2–3 | #FFFFFF | shade-01 | `--color-on-secondary` **new** (Q-06) | |
+| Focus outer frame | #222222 | shade-02 | `--color-focus-ring` | as primary |
+| Focus inner border | #D3D3D3 | neutral-04 | `--color-focus-ring-inner` | as primary |
+| Disabled fill | #DDDDDD | neutral-03 | `--color-bg-disabled` | as primary |
+| Disabled text | #FFFFFF | shade-01 | `--color-on-primary` | as primary disabled |
+| Loading dot 1 | #EBEBEB | neutral-02 | `--color-loading-dot` | as primary |
+
+Spacing and type as primary Small: px 24 = `calc(var(--spacing) * 6)`, py 16 = `* 4`, radius `--radius-md`, `--*-type-body-copy-13pt-semibold`, `line-height: normal`.
+
+- Approved revision: 2 ("Approve revision 2", chosen in chat 2026-12-13). Approved revision: 3 ("Approve revision 3", chosen in chat 2026-12-13).
+- Before building: colour plan revision 9 (`secondary`, `on-secondary`) approved and applied 2026-12-13.
+
+### R2 verification
+
+| Target | Expected | Method |
+|---|---|---|
+| Default | #222222 fill, white 13pt text, 91×48 | computed style + screenshot vs Figma |
+| Hover / Pressed | no change from Default (Q-05 A) | Playwright real pointer |
+| Focus | 4px #222222 ring outside, 2px #D3D3D3 inside | Tab in `play` + computed box-shadow |
+| Disabled | #DDDDDD fill, white text, no callback | Disabled story `play` |
+| Loading | dark fill, dots, no callback | story `play` |
+| Primary and other variants | unchanged | `ai:verify Button` |
+
+### R2 questions
+
+| ID | Question | Options | Answer | Status |
+|---|---|---|---|---|
+| Q-05 | Figma Hover and Pressed look exactly like Default (#222222). | A) Follow Figma: no visual change on hover/press. B) Stop; I will change Figma first. | Q → A: Follow Figma (chosen in chat) | answered |
+| Q-06 | Which colour roles for the dark fill and its white label? | A) New roles `secondary` → shade-02 and `on-secondary` → shade-01 (colour plan revision 9). B) Reuse `--color-control-active` for the fill and `--color-on-primary` for the text. | Q → A: new roles `secondary` / `on-secondary` (chosen in chat) | answered |
+| Q-08 | Secondary at l/m/s still white with a stroke. Fix scope? | A) Dark at every size except Full Width. B) Only make the Secondary story show Small. | Q → A: Dark at every size (chosen in chat) | answered |
+| Q-07 | Which sizes? | A) Small only, as linked. B) Also Full Width: read its 6 Icon=Off variants first (Pressed is 488 wide, ignored as for primary). | Q → A: Small only (chosen in chat) | answered |
+
 
 ## 1. 요청과 적용 규칙
 

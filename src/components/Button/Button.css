@@ -143,3 +143,29 @@
   white-space: nowrap;
   clip-path: inset(50%);
 }
+
+/* ── Figma "Secondary Buttons" (238:2188): every size except Full Width (plan revisions 2–3, Q-07, Q-08) ── */
+
+/* State=Default (238:2223): dark fill, white label, no visible stroke.
+   Hover (238:2225) and Pressed (238:2227) are drawn the same, so no change (Q-05). */
+.ds-button--secondary:not(.ds-button--full) {
+  background: var(--color-secondary);
+  border-color: transparent;
+  color: var(--color-on-secondary);
+}
+
+/* State=Focus (238:2253): 2px inner border + 4px dark frame, as primary. */
+.ds-button--secondary:not(.ds-button--full):focus-visible {
+  outline: none;
+  box-shadow:
+    inset 0 0 0 var(--border-width-thick) var(--color-focus-ring-inner),
+    0 0 0 var(--spacing) var(--color-focus-ring);
+}
+
+/* State=Disabled (238:2229) */
+.ds-button--secondary:not(.ds-button--full):disabled {
+  background: var(--color-bg-disabled);
+  color: var(--color-on-primary);
+}
+
+/* State=Loading (238:2231) keeps the dark fill; the dots use the label colour and loading-dot. */

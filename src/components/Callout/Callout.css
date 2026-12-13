@@ -1,0 +1,41 @@
+/* Callout — Figma "Callouts" Property Highlight (235:2640). Semantic/layout tokens only. */
+.ds-callout {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--spacing) * 2);
+  width: 100%;
+  padding: calc(var(--spacing) * 6);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+/* Body: Body Copy / 16pt Regular */
+.ds-callout__text {
+  flex: 1 0 0;
+  min-width: 0;
+  margin: 0;
+  font-family: var(--font-type-body-copy-16pt-regular);
+  font-size: var(--text-type-body-copy-16pt-regular);
+  font-weight: var(--font-weight-type-body-copy-16pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-16pt-regular);
+  line-height: normal;
+}
+
+/* Lead: Body Copy / 16pt Semibold */
+.ds-callout__title {
+  font-family: var(--font-type-body-copy-16pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-16pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-16pt-semibold);
+}
+
+.ds-callout__icon {
+  flex: none;
+  width: calc(var(--spacing) * 8);
+  height: calc(var(--spacing) * 8);
+}
+
+.ds-callout__icon-fill { fill: var(--color-icon-accent-fill); }
+.ds-callout__icon-stroke { stroke: var(--color-icon-accent-stroke); }

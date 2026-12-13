@@ -1,9 +1,10 @@
 {
   "$comment": "학생 승인 Markdown을 scripts/apply-token-plan.mjs가 반영함. AI 직접 수정 금지.",
   "$paletteHash": "14b2f3218e67b144da3e618d77ae3215a61683c1e0ec6cc5a7356897729897f4",
-  "$planHash": "c1ac969c2565654b3361708f3e93a887bc2fc8927e8d610798a283efa80bc970",
-  "$revision": 8,
+  "$planHash": "b7ab4584b3e1212a7e89bbfd8c4557a2d8fa6238a094244a5548cf4410e21036",
+  "$revision": 10,
   "$colors": {
+    "accent-01": "#F6D7DF",
     "accent-02": "#D03660",
     "discounts": "#008A05",
     "error-02": "#C13515",
@@ -48,5 +49,9 @@
   "tab-hover": "neutral-06",
   "image-placeholder": "neutral-06",
   "text-link": "link",
-  "control-active": "shade-02"
+  "control-active": "shade-02",
+  "secondary": "shade-02",
+  "on-secondary": "shade-01",
+  "icon-accent-fill": "accent-01",
+  "icon-accent-stroke": "accent-02"
 }

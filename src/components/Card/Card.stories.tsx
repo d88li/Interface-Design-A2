@@ -84,3 +84,41 @@ export const SleepCard: Story = {
     await expect(canvas.queryByRole("link")).toBeNull();
   },
 };
+
+const FIGMA_RESERVATION_CARD = "https://www.figma.com/design/oyqfXIYhbYimPGmpuYbfyR/My-Copy---Airbnb-UI-Kit?node-id=238-2420";
+
+/** Figma Card type = Reservation Confirmation Card (238:2420). Hugs its content (477 wide with this text). Static: no Tab stops. */
+export const ReservationCard: Story = {
+  parameters: { design: { type: "figma", url: FIGMA_RESERVATION_CARD } },
+  args: {
+    cardType: "reservation",
+    children: undefined,
+    listingType: "Entire cabin",
+    title: "Glacier Pines Cabin (New Hot Tub Installed!)",
+    rating: "4.66",
+    reviewCount: "(110 reviews)",
+    superhost: true,
+    priceLines: [
+      { label: "500 x 5 nights", amount: "$2,500" },
+      { label: "Long stay discount", amount: "$2,500" },
+      { label: "Cleaning fee", amount: "$200" },
+      { label: "Service fee", amount: "$0" },
+    ],
+    totalLabel: "Total (USD)",
+    total: "$2,400",
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const card = canvas.getByTestId("ds-card");
+    await expect(card).toBeVisible();
+    await expect(canvas.getByRole("heading", { name: "Price details" })).toBeVisible();
+    await expect(canvas.getByRole("img", { name: "AirCover" })).toBeVisible();
+    await expect(canvas.getAllByRole("definition")).toHaveLength(4);
+    await expect(canvas.getByText("$2,400")).toBeVisible();
+    // Static card: the fee labels are text, not links or buttons.
+    await expect(canvas.queryByRole("link")).toBeNull();
+    await expect(canvas.queryByRole("button")).toBeNull();
+    await userEvent.tab();
+    await expect(card.contains(document.activeElement)).toBe(false);
+  },
+};

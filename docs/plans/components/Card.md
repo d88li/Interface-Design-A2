@@ -1,7 +1,7 @@
 ---
 kind: component
 component: Card
-revision: 1
+revision: 3
 status: approved
 source_kind: figma
 source_url: https://www.figma.com/design/oyqfXIYhbYimPGmpuYbfyR/My-Copy---Airbnb-UI-Kit?node-id=238-2494
@@ -10,6 +10,91 @@ open_questions: 0
 ---
 
 # Component plan: Card (Figma "Card type" = Default Card, Sleep Card)
+
+
+## Revision 3 — reservation card width hugs its content
+
+- User request (2026-12-13): "the width of the card should hug the content and text".
+- Change: `ds-card--reservation` is as wide as its widest content (`width: max-content`, never wider than its container: `max-width: 100%`), replacing Q-07's "fills its container". With the Figma text the widest line is the listing row (124 + 12 + title), giving Figma's 477. The story drops its 477 frame.
+- Also noted: the missing text the user saw came from switching another story's `cardType` control to "reservation" (that story has no reservation content). The Reservation Card story shows all content.
+- Approved revision: 3 ("Approve revision 3", chosen in chat 2026-12-13).
+
+## Revision 2 — Reservation Confirmation Card (238:2420)
+
+Revision 1 (default, sleep) is unchanged and built. Revision 2 adds the third "Card type" from the same Figma set.
+
+- Request (2026-12-13): "Build the reservation confirmation card" from 238:2420 "Card type= Reservation Confirmation Card".
+- Read: kit facts `node_modules/.cache/ds-figma/facts-oyqfXIYhbYimPGmpuYbfyR-238-2420.md` and `.tsx`, Figma metadata and screenshot of 238:2420, all 6 SVG assets and the PNG downloaded from the Figma desktop server.
+- Nested parts: none (kit reader found no instances); star, dot, logo and badge are inner layers.
+
+### R2 layout (Figma, 477×509)
+
+| Area | Figma values | Code |
+|---|---|---|
+| Card | 477×509, fill white, 1px #DDDDDD border, radius 12, shadow "Elevation 03" (0 6 16 #0000001F), padding 24 | `ds-card--reservation`, fills its container (Q-07) |
+| Listing row | picture 124×106 radius 12 #B0B0B0; 12 gap; text column 106 high: "Entire cabin" 12pt Regular #717171, 4 gap, title 14pt Regular #222222; rating row at the bottom | flex row; column `justify-content: space-between` |
+| Rating row | star 16 #222222, 4, "4.66" 14 Regular #222222, 4, "(110 reviews)" 14 Regular #5E5E5E; 8; dot 2×2 #5E5E5E; 8; Superhost badge 16 (picture 12×15 at 2, 0.5), 4, "Superhost" 14 Regular #5E5E5E | star/dot inline SVG; badge Q-09 |
+| Divider | 1px #DDDDDD across 429, 24 above and below | `<hr>` |
+| Protection row | "Your booking is protected by" 14 Regular #5E5E5E, 4, AirCover logo 67×14 (#222222 + #FF385C) | Q-09 |
+| Divider | as above | |
+| "Price details" | Header/22pt Semibold #222222 | `<h3>` |
+| Price lines | 24 below the header, 4 rows 19 high with 16 between: label Body Copy/16pt Regular Underlined #222222, amount 16 Regular #222222 right-aligned | list; labels Q-08 |
+| Divider | as above | |
+| Total | "Total (USD)" and "$2,400", 16pt Semibold #222222, right-aligned amount | |
+
+Spacing: 24 = `calc(var(--spacing) * 6)`, 16 = `* 4`, 12 = `* 3`, 8 = `* 2`, 4 = `--spacing`; radius `--radius-lg`; border `--border-width-thin`.
+
+### R2 colours
+
+| Element | Figma value | Primitive | Semantic role | Match |
+|---|---|---|---|---|
+| Card fill | #FFFFFF | shade-01 | `--color-surface` | value + role |
+| Card border, dividers | #DDDDDD | neutral-03 | `--color-border` | value + role |
+| Picture placeholder | #B0B0B0 | neutral-06 | `--color-image-placeholder` | value + role (as default card) |
+| Title, rating, price lines, total, star, logo dark parts | #222222 | shade-02 | `--color-text` | value + role |
+| "(110 reviews)", "Superhost", protection text, dot | #5E5E5E | neutral-08 | `--color-text-placeholder` | value; same reuse as the default card (rev 1 Q-04) |
+| "Entire cabin" | #717171 | neutral-07 | `--color-text-secondary` | value + role |
+| AirCover logo pink parts | #FF385C (Primary 02) | primary-02 | `--color-primary` | value + role (brand pink, Q-09) |
+| Shadow | Elevation 03 effect style | — | `--shadow-elevation-03` (imported, Q-10) | exact |
+
+Type tokens: `--*-type-body-copy-12pt-regular`, `-14pt-regular`, `-16pt-regular`, `-16pt-regular-underlined`, `-16pt-semibold`, `--*-type-header-22pt-semibold`; `line-height: normal`.
+
+### R2 assets
+
+| Asset | Source | Size / colour | Plan |
+|---|---|---|---|
+| Star | `4d10d5cd….svg`, same path as the default card star | 16 box, #222222 | existing `StarIcon` |
+| Dot | `1e555390….svg`, circle r1 | 2×2, #5E5E5E | inline `<svg>`, `--color-text-placeholder` |
+| Divider | `c4c6fd1b….svg`, 1px line #DDDDDD | 429×1 | CSS border, `--color-border` |
+| AirCover logo | `4e3ceda1….svg`, 67×14, 8 paths: 5 #222222, 3 #FF385C, white clip rect | as Figma | Q-09 |
+| Superhost badge | `d1b1939c….png`, 350×362 raster medal (#222222), cropped into 12×15 | as Figma | Q-09 |
+
+### R2 API (proposed)
+
+`cardType="reservation"` with `imageSrc`/`imageAlt`, `listingType` ("Entire cabin"), `title`, `rating`, `reviewCount` text ("(110 reviews)"), `superhost` boolean, `priceLines: { label, amount }[]`, `totalLabel` ("Total (USD)"), `total`. Static content, no Tab stops (Q-08 A).
+
+### R2 verification
+
+| Target | Expected | Method |
+|---|---|---|
+| Layout | 477×509 at 477 wide; positions as the table above | computed style + bounding boxes + screenshot vs Figma |
+| Colours, type, shadow | as tables | computed style |
+| Assets | star, dot, logo, badge visible at their sizes | DOM + screenshot |
+| Behaviour | per Q-08 | `play` |
+| Other card types | unchanged | `ai:verify Card` |
+
+- Decisions: Q-07 A, Q-08 A, Q-09 A, Q-10 A (chosen in chat 2026-12-13).
+- Approved revision: 2 ("Approve revision 2", chosen in chat 2026-12-13).
+- Before building: import Elevation 03 with `pnpm ds:figma` and confirm the token name.
+
+### R2 questions
+
+| ID | Question | Options | Answer | Status |
+|---|---|---|---|---|
+| Q-07 | Where does it go? | A) `cardType="reservation"` on the existing Card (same Figma set), filling its container; story 477 wide. B) A new component. | Q → A: `cardType="reservation"` on Card (chosen in chat) | answered |
+| Q-08 | The four fee labels are underlined. Interactive? | A) Plain underlined text, not clickable (Figma has no states). B) Buttons that call `onPriceLineClick(index)`. | Q → A: plain underlined text (chosen in chat) | answered |
+| Q-09 | AirCover logo and Superhost badge | A) Logo as inline SVG with paths copied, dark parts `--color-text`, pink parts `--color-primary` (#FF385C, Primary 02); badge PNG saved to `my-assets/images/superhost-badge.png`. B) Both saved as image files from Figma. | Q → A: inline SVG logo + PNG badge (chosen in chat) | answered |
+| Q-10 | Card shadow "Elevation 03" (0 6 16 #0000001F) has no token | A) Import the Figma effect style with `pnpm ds:figma` (exact, becomes `--shadow-elevation-03`). B) Use no shadow. | Q → A: import from Figma (chosen in chat) | answered |
 
 ## 1. Request and rules applied
 

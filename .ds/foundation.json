@@ -13,13 +13,13 @@
   ],
   "counts": {
     "primitive": 20,
-    "layout": 94,
-    "semantic": 28
+    "layout": 95,
+    "semantic": 32
   },
   "bySource": {
-    "declared": 95,
+    "declared": 96,
     "synthesized": 19,
-    "human": 28
+    "human": 32
   },
   "reviewThreshold": 0.6,
   "review": [
@@ -343,7 +343,7 @@
   "missingRoles": [],
   "figma": {
     "fileKey": "oyqfXIYhbYimPGmpuYbfyR",
-    "importedAt": "2026-12-13T05:13:23.816Z",
+    "importedAt": "2026-12-13T08:13:23.691Z",
     "variables": [
       {
         "figma": "Shade 01",
@@ -937,6 +937,21 @@
       "name": "search",
       "cssVar": "--shadow-search",
       "value": "0px 4px 4px 0px #0000000A",
+      "hex": null,
+      "ref": null,
+      "source": "declared",
+      "confidence": 1,
+      "reason": {
+        "ko": "기존/가져온 비색상 layout 값",
+        "en": "Existing or imported non-color layout value"
+      }
+    },
+    {
+      "layer": "layout",
+      "category": "SHADOW",
+      "name": "elevation-03",
+      "cssVar": "--shadow-elevation-03",
+      "value": "0px 6px 16px 0px #0000001F",
       "hex": null,
       "ref": null,
       "source": "declared",
@@ -2758,6 +2773,66 @@
       "value": "var(--color-shade-02)",
       "hex": "#222222",
       "ref": "shade-02",
+      "source": "human",
+      "confidence": 1,
+      "reason": {
+        "ko": ".ds/semantic.json 에서 사람이 지정",
+        "en": "Set by a person in .ds/semantic.json"
+      }
+    },
+    {
+      "layer": "semantic",
+      "category": "COLOR",
+      "name": "secondary",
+      "cssVar": "--color-secondary",
+      "value": "var(--color-shade-02)",
+      "hex": "#222222",
+      "ref": "shade-02",
+      "source": "human",
+      "confidence": 1,
+      "reason": {
+        "ko": ".ds/semantic.json 에서 사람이 지정",
+        "en": "Set by a person in .ds/semantic.json"
+      }
+    },
+    {
+      "layer": "semantic",
+      "category": "COLOR",
+      "name": "on-secondary",
+      "cssVar": "--color-on-secondary",
+      "value": "var(--color-shade-01)",
+      "hex": "#FFFFFF",
+      "ref": "shade-01",
+      "source": "human",
+      "confidence": 1,
+      "reason": {
+        "ko": ".ds/semantic.json 에서 사람이 지정",
+        "en": "Set by a person in .ds/semantic.json"
+      }
+    },
+    {
+      "layer": "semantic",
+      "category": "COLOR",
+      "name": "icon-accent-fill",
+      "cssVar": "--color-icon-accent-fill",
+      "value": "var(--color-accent-01)",
+      "hex": "#F6D7DF",
+      "ref": "accent-01",
+      "source": "human",
+      "confidence": 1,
+      "reason": {
+        "ko": ".ds/semantic.json 에서 사람이 지정",
+        "en": "Set by a person in .ds/semantic.json"
+      }
+    },
+    {
+      "layer": "semantic",
+      "category": "COLOR",
+      "name": "icon-accent-stroke",
+      "cssVar": "--color-icon-accent-stroke",
+      "value": "var(--color-accent-02)",
+      "hex": "#D03660",
+      "ref": "accent-02",
       "source": "human",
       "confidence": 1,
       "reason": {

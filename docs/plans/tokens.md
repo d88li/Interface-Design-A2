@@ -1,10 +1,10 @@
 ---
 kind: tokens
-revision: 8
+revision: 10
 status: approved
 source_url: https://www.figma.com/design/oyqfXIYhbYimPGmpuYbfyR/Airbnb-UI-Kit--Community-?node-id=245-3518
 palette_hash: 14b2f3218e67b144da3e618d77ae3215a61683c1e0ec6cc5a7356897729897f4
-content_hash: c1ac969c2565654b3361708f3e93a887bc2fc8927e8d610798a283efa80bc970
+content_hash: b7ab4584b3e1212a7e89bbfd8c4557a2d8fa6238a094244a5548cf4410e21036
 open_questions: 0
 ---
 # 학생 색 역할 제안
@@ -49,6 +49,10 @@ open_questions: 0
 | image-placeholder | neutral-06 | 245:3518 | #B0B0B0 | Card picture placeholder before a photo loads (Card 238:2494 image 238:2495, 238:2379 image 238:2380) (Card plan Q-04) |
 | text-link | link | 245:3518 | #004CC4 | Legal Link text and focus ring (Links 238:2329, 238:2331); Figma variable "Link" (Link plan Q-02) |
 | control-active | shade-02 | 245:3518 | #222222 | Radio Button hover outline and checked fill (157:2619, 157:2718, 213:1527, 157:2633, 157:2711). Same value as text, different role (RadioButton plan Q-02) |
+| secondary | shade-02 | 245:3518 | #222222 | Secondary Buttons fill, Small Default/Hover/Pressed/Focus/Loading (238:2223, 238:2225, 238:2227, 238:2253, 238:2231). Button plan Q-06 |
+| on-secondary | shade-01 | 245:3518 | #FFFFFF | Secondary Buttons label and loading dots 2–3 on the dark fill (238:2224, 238:2231). Button plan Q-06 |
+| icon-accent-fill | accent-01 | 245:3518 | #F6D7DF | Callout "Callout Icons" diamond upper facet fill (235:2614 in 235:2640). Callout plan Q-03 |
+| icon-accent-stroke | accent-02 | 245:3518 | #D03660 | Callout "Callout Icons" diamond strokes (235:2614 in 235:2640). Same value as primary-active, different role. Callout plan Q-03 |
 <!-- token-mappings:end -->
 
 <!-- token-contrast:start -->
@@ -73,6 +77,7 @@ Normal text needs 4.5:1; disabled text is exempt. Colors are never adjusted auto
 | on-primary | primary | 3.52:1 | warning |
 | on-primary | primary-hover | 3.51:1 | warning |
 | on-primary | primary-active | 4.80:1 | pass |
+| on-secondary | secondary | 15.91:1 | pass |
 | danger | bg | 5.54:1 | pass |
 | danger | surface | 5.54:1 | pass |
 | warning | bg | 5.54:1 | pass |
