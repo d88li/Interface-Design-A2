@@ -38,23 +38,66 @@
 
 .ds-radiobutton__field {
   flex: none;
-  width: calc(var(--spacing) * 4);
-  height: calc(var(--spacing) * 4);
+  appearance: none;
+  width: calc(var(--spacing) * 6);
+  height: calc(var(--spacing) * 6);
   margin: 0;
-  accent-color: var(--color-primary);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
   cursor: pointer;
 }
 
+/* Figma Hover · Unchecked (157:2619) */
+.ds-radiobutton__field:hover:not(:disabled) {
+  border-color: var(--color-control-active);
+}
+
+/* Figma Default · Checked (157:2718); Hover · Checked looks the same. The inset ring leaves the white centre dot. */
+.ds-radiobutton__field:checked {
+  border-color: var(--color-control-active);
+  box-shadow: inset 0 0 0 calc(var(--spacing) * 1.75) var(--color-control-active);
+}
+
+/* Figma Focus (157:2633, 157:2711): white gap then dark ring, drawn outside so layout never moves */
 .ds-radiobutton__field:focus-visible {
-  outline: var(--border-width-thick) solid var(--color-primary);
-  outline-offset: var(--border-width-thick);
+  outline: none;
+  border-color: var(--color-control-active);
+  box-shadow:
+    0 0 0 calc(var(--spacing) * 0.5) var(--color-surface),
+    0 0 0 var(--spacing) var(--color-focus-ring);
 }
 
+.ds-radiobutton__field:checked:focus-visible {
+  box-shadow:
+    inset 0 0 0 calc(var(--spacing) * 1.75) var(--color-control-active),
+    0 0 0 calc(var(--spacing) * 0.5) var(--color-surface),
+    0 0 0 var(--spacing) var(--color-focus-ring);
+}
+
+/* Disabled (not in Figma, plan Q-03): grey circle, white dot when checked */
+.ds-radiobutton__field:disabled {
+  border-color: var(--color-border);
+  background: var(--color-bg-disabled);
+  cursor: not-allowed;
+}
+
+.ds-radiobutton__field:disabled:checked {
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 calc(var(--spacing) * 1.75) var(--color-bg-disabled);
+}
+
+/* Label: Body Copy / 14pt Regular (plan Q-04) */
 .ds-radiobutton__label {
+  font-family: var(--font-type-body-copy-14pt-regular);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-14pt-regular);
+  line-height: normal;
+  color: var(--color-text);
   cursor: pointer;
 }
 
-.ds-radiobutton__field:disabled,
 .ds-radiobutton__field:disabled + .ds-radiobutton__label {
   color: var(--color-text-disabled);
   cursor: not-allowed;

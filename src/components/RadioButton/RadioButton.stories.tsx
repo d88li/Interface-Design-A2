@@ -2,7 +2,7 @@
    기준선: RadioButton (core)
    직접 고치면 다음 생성 때 충돌로 보고되고 덮어쓰지 않습니다. */
 import type { Meta, StoryObj } from "@storybook/react";
-import { expect, within } from "@storybook/test";
+import { expect, fn, userEvent, within } from "@storybook/test";
 import { RadioButton } from "./RadioButton";
 
 const meta = {
@@ -23,15 +23,46 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Horizontal: Story = {
-  args: { orientation: "horizontal" },
-  play: async ({ canvasElement }) => {
+  args: { orientation: "horizontal", onSelectedChange: fn() },
+  play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByTestId("ds-radiobutton")).toBeInTheDocument();
+    const radios = canvas.getAllByRole("radio");
+    await expect(radios[0]!).toBeChecked();
+    await userEvent.click(radios[2]!);
+    await expect(radios[2]!).toBeChecked();
+    await expect(args.onSelectedChange).toHaveBeenCalledWith("tailwind");
+    await expect(radios[2]!).toHaveFocus();
   },
 };
 
 export const Vertical: Story = {
   args: { orientation: "vertical" },
+};
+
+/** Figma Focus (157:2633, 157:2711): Tab shows the white gap and dark ring. */
+export const Focus: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const radios = canvas.getAllByRole("radio");
+    await userEvent.tab();
+    await expect(radios[0]!).toHaveFocus();
+    await expect(radios[0]!.matches(":focus-visible")).toBe(true);
+    await expect(getComputedStyle(radios[0]!).boxShadow).toContain("0px 0px 0px 4px");
+  },
+};
+
+/** Disabled (not drawn in Figma, plan Q-03): grey circle, cannot be selected. */
+export const Disabled: Story = {
+  args: { disabled: true, onSelectedChange: fn() },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    const radios = canvas.getAllByRole("radio");
+    for (const radio of radios) await expect(radio).toBeDisabled();
+    await userEvent.click(radios[1]!, { pointerEventsCheck: 0 });
+    await expect(radios[1]!).not.toBeChecked();
+    await expect(args.onSelectedChange).not.toHaveBeenCalled();
+  },
 };
 
 /** Every Figma variant side by side, to compare with Figma — Orientation. */

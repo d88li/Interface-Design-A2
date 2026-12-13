@@ -19,3 +19,153 @@
   outline: var(--border-width-thick) solid var(--color-primary);
   outline-offset: var(--border-width-thick);
 }
+
+/* Figma Card type = Default Card (238:2494) and Sleep Card (238:2379). docs/plans/components/Card.md rev 1.
+   No border, padding, fill or shadow: the card is transparent and fills its container. */
+.ds-card--default,
+.ds-card--sleep {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--color-text);
+}
+
+.ds-card--default p,
+.ds-card--default h3,
+.ds-card--sleep p,
+.ds-card--sleep h3 {
+  margin: 0;
+}
+
+/* Picture — rounded, grey until a photo loads; keeps Figma's ratio. */
+.ds-card__media {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-image-placeholder);
+}
+
+.ds-card--default .ds-card__media { aspect-ratio: 303 / 287; }
+.ds-card--sleep .ds-card__media { aspect-ratio: 319 / 212; }
+
+.ds-card__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Heart — 4 spacing units from the card's (and picture's) top and right, above the card link. */
+.ds-card__favorite {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--spacing) * 4);
+  right: calc(var(--spacing) * 4);
+  display: flex;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.ds-card__heart-icon {
+  display: block;
+  color: var(--color-text);
+  stroke: var(--color-surface);
+}
+
+/* Dots — centred, 2 spacing units above the picture's bottom edge. */
+.ds-card__dots {
+  position: absolute;
+  bottom: calc(var(--spacing) * 2);
+  left: 50%;
+  transform: translateX(-50%);
+  display: block;
+}
+
+.ds-card__dot { color: var(--color-border); }
+.ds-card__dot--active { color: var(--color-surface); }
+
+/* Text — 4 spacing units below the picture. */
+.ds-card__body {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  margin-top: calc(var(--spacing) * 4);
+}
+
+.ds-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing);
+}
+
+.ds-card__title,
+.ds-card__price-amount {
+  font-family: var(--font-type-body-copy-14pt-semibold);
+  font-size: var(--text-type-body-copy-14pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-14pt-semibold);
+  line-height: normal;
+  color: var(--color-text);
+}
+
+.ds-card__meta,
+.ds-card__price,
+.ds-card__rating {
+  font-family: var(--font-type-body-copy-14pt-regular);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-14pt-regular);
+  line-height: normal;
+}
+
+.ds-card__meta { color: var(--color-text-placeholder); }
+
+/* Price sits 2 spacing units below the info lines (1 from the gap + 1 here). */
+.ds-card--default .ds-card__price {
+  margin-top: var(--spacing);
+  color: var(--color-text);
+}
+
+.ds-card__rating {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing);
+  color: var(--color-text);
+}
+
+.ds-card__star { display: block; }
+
+/* Sleep card — "Bedroom 2" has no Figma text style: 16 from the 16pt token, 510 from the 18pt Medium token. */
+.ds-card__body--sleep {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing);
+}
+
+.ds-card__room {
+  font-family: var(--font-type-body-copy-16pt-regular);
+  font-size: var(--text-type-body-copy-16pt-regular);
+  font-weight: var(--font-weight-type-body-copy-18pt-medium);
+  letter-spacing: var(--tracking-type-body-copy-16pt-regular);
+  line-height: normal;
+  color: var(--color-text);
+}
+
+/* Whole-card link: the title link covers the card; the heart button sits above it. */
+.ds-card__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ds-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}

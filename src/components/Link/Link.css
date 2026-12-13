@@ -1,48 +1,79 @@
-/* Link — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1). */
+/* Link — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1).
+   Figma "Links" 238:2309 (docs/plans/components/Link.md rev 1). */
 .ds-link {
   display: inline-flex;
   align-items: center;
-  gap: calc(var(--spacing) * 1);
-  font-family: var(--font-sans);
-  font-size: var(--text-body-2);
-  line-height: var(--leading-normal);
-  color: var(--color-primary);
+  gap: var(--spacing);
+  line-height: normal;
+  position: relative;
   text-decoration: none;
-  text-underline-offset: calc(var(--spacing) * 0.75);
-  border-radius: var(--radius-sm);
   cursor: pointer;
 }
 
+/* Underlined text: Figma "from-font" position, skip-ink off. */
+.ds-link__text {
+  text-underline-position: from-font;
+  text-decoration-skip-ink: none;
+}
+
+/* Size Small — Body Copy/12pt Semibold Underlined */
+.ds-link--sm {
+  font-family: var(--font-type-body-copy-12pt-semibold-underlined);
+  font-size: var(--text-type-body-copy-12pt-semibold-underlined);
+  font-weight: var(--font-weight-type-body-copy-12pt-semibold-underlined);
+  letter-spacing: var(--tracking-type-body-copy-12pt-semibold-underlined);
+}
+
+.ds-link--sm .ds-link__text { text-decoration: underline; }
+
+/* Size Medium — Body Copy/14pt Semibold, no underline at rest */
 .ds-link--md {
-  font-size: var(--text-body-1);
+  font-family: var(--font-type-body-copy-14pt-semibold);
+  font-size: var(--text-type-body-copy-14pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-14pt-semibold);
 }
 
-.ds-link:hover {
-  color: var(--color-primary-hover);
-  text-decoration: underline;
+/* Hover (plan Q-03, not in Figma): medium links get the underline the small ones always have. */
+.ds-link--md:hover .ds-link__text { text-decoration: underline; }
+
+/* Type */
+.ds-link--subtle { color: var(--color-text); }
+.ds-link--legal { color: var(--color-text-link); }
+
+/* Focus — Figma State=Focus: a frame 2px larger on every side with a 2px inside stroke,
+   so the ring hugs the text. Corners: subtle 1 spacing unit, legal half a unit. Drawn outside the layout. */
+.ds-link:focus-visible { outline: none; }
+
+.ds-link:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--spacing) * -0.5);
+  border: calc(var(--spacing) * 0.5) solid var(--color-focus-ring);
+  border-radius: var(--spacing);
+  pointer-events: none;
 }
 
-.ds-link:active {
-  color: var(--color-primary-active);
+.ds-link--legal:focus-visible::after {
+  border-color: var(--color-text-link);
+  border-radius: calc(var(--spacing) * 0.5);
 }
 
-/* 문장 속 링크는 색만으로 구분되지 않게 늘 밑줄을 긋는다(WCAG 1.4.1). */
-.ds-link--inline {
-  display: inline;
-  font-size: inherit;
-  text-decoration: underline;
+.ds-link__icon {
+  display: block;
+  flex: none;
 }
 
-.ds-link:focus-visible {
-  outline: var(--border-width-thick) solid var(--color-primary);
-  outline-offset: var(--border-width-thin);
-}
-
+/* Disabled and external are code features (not in Figma), kept from the starter. */
 .ds-link--disabled,
 .ds-link--disabled:hover {
   color: var(--color-text-disabled);
-  text-decoration: none;
   cursor: not-allowed;
+}
+
+.ds-link--disabled .ds-link__text,
+.ds-link--disabled:hover .ds-link__text {
+  text-decoration: none;
 }
 
 .ds-link__external {

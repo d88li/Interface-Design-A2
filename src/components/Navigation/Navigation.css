@@ -1,0 +1,254 @@
+/* Navigation — semantic/layout tokens only. Values measured from Figma 8:297 (see docs/plans/components/Navigation.md).
+   Figma positions are measured from the frame's outer edge (inside stroke), so the 1px border is subtracted. */
+.ds-navigation {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+  height: calc(var(--spacing) * 20.25);
+  padding-inline: calc(var(--spacing) * 19.75 - var(--border-width-thin)) calc(var(--spacing) * 20.25 - var(--border-width-thin));
+  background: var(--color-surface);
+  border: var(--border-width-thin) solid var(--color-border);
+  color: var(--color-text);
+}
+
+.ds-navigation button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Logo — 102×32 at top 20 */
+.ds-navigation__logo {
+  width: calc(var(--spacing) * 25.5);
+  height: calc(var(--spacing) * 8);
+  margin-top: calc(var(--spacing) * 5 - var(--border-width-thin));
+}
+
+.ds-navigation__logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Search pill — centred, top 16, padding 8 8 8 28, gap 24 */
+.ds-navigation .ds-navigation__search {
+  position: absolute;
+  top: calc(var(--spacing) * 4 - var(--border-width-thin));
+  left: 50%;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 6);
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 2) calc(var(--spacing) * 2) calc(var(--spacing) * 7);
+  background: var(--color-surface);
+  border: var(--border-width-thin) solid var(--color-border-subtle);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-search);
+  white-space: nowrap;
+}
+
+.ds-navigation__search-fields {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 4);
+}
+
+.ds-navigation__field {
+  font-family: var(--font-type-body-copy-13pt-semibold);
+  font-size: var(--text-type-body-copy-13pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-13pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-13pt-semibold);
+  line-height: normal;
+  color: var(--color-text);
+}
+
+/* Hover (plan rev 4, Q-15): each search item's highlight fills the pill's inner height
+   and its whole section: the first reaches the pill's left padding edge, the gaps reach
+   the divider centres, the last reaches the right edge under the search circle.
+   The highlight sits behind the text and never moves the layout. */
+.ds-navigation__field {
+  position: relative;
+  isolation: isolate;
+}
+
+.ds-navigation__field::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: calc(var(--spacing) * -4);
+  right: calc(var(--spacing) * -4);
+  height: calc(var(--spacing) * 12);
+  transform: translateY(-50%);
+  border-radius: var(--radius-full);
+}
+
+/* Anywhere: across the pill's left padding */
+.ds-navigation__field:first-child::before {
+  left: calc(var(--spacing) * -7);
+}
+
+/* Add guests: across the gap, the search circle and the right padding */
+.ds-navigation__field:last-child::before {
+  right: calc(var(--spacing) * -16);
+}
+
+.ds-navigation__field:hover::before,
+.ds-navigation__search:has(.ds-navigation__search-icon:hover) .ds-navigation__field:last-child::before {
+  background: var(--color-bg-hover);
+}
+
+/* Hide the divider on either side of the highlighted item. */
+.ds-navigation__field:hover + .ds-navigation__divider,
+.ds-navigation__divider:has(+ .ds-navigation__field:hover),
+.ds-navigation__search:has(.ds-navigation__search-icon:hover) .ds-navigation__divider:has(+ .ds-navigation__field:last-child) {
+  visibility: hidden;
+}
+
+.ds-navigation__field--placeholder {
+  font-family: var(--font-type-body-copy-13pt-regular);
+  font-size: var(--text-type-body-copy-13pt-regular);
+  font-weight: var(--font-weight-type-body-copy-13pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-13pt-regular);
+  color: var(--color-text-placeholder);
+}
+
+/* Divider — Figma 0-wide frame with a 1px line, 24 tall */
+.ds-navigation__divider {
+  flex: none;
+  width: var(--border-width-thin);
+  height: calc(var(--spacing) * 6);
+  margin-inline: calc(var(--border-width-thin) / -2);
+  background: var(--color-border-subtle);
+}
+
+.ds-navigation__search-icon {
+  position: relative; /* paints above the Add guests highlight that runs under it */
+  display: block;
+  flex: none;
+}
+
+.ds-navigation__search-bg {
+  color: var(--color-primary);
+}
+
+.ds-navigation__search-glass {
+  stroke: var(--color-on-primary);
+}
+
+/* Actions — 38 tall at top 20, gap 24 */
+.ds-navigation__actions {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 6);
+  height: calc(var(--spacing) * 9.5);
+  margin-top: calc(var(--spacing) * 5 - var(--border-width-thin));
+}
+
+.ds-navigation .ds-navigation__host {
+  font-family: var(--font-type-body-copy-14pt-semibold);
+  font-size: var(--text-type-body-copy-14pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-14pt-semibold);
+  line-height: normal;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+/* Hover (plan rev 3, Q-09): Host gets a pill as tall as the actions row with 3 spacing units each side, globe a circle of the same height.
+   Both are drawn behind the button so nothing shifts. */
+.ds-navigation .ds-navigation__host,
+.ds-navigation .ds-navigation__language {
+  position: relative;
+  isolation: isolate;
+}
+
+.ds-navigation__host::before,
+.ds-navigation__language::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  height: calc(var(--spacing) * 9.5);
+  transform: translateY(-50%);
+  border-radius: var(--radius-full);
+}
+
+.ds-navigation__host::before {
+  left: calc(var(--spacing) * -3);
+  right: calc(var(--spacing) * -3);
+}
+
+.ds-navigation__language::before {
+  left: calc(var(--spacing) * -2.75);
+  right: calc(var(--spacing) * -2.75);
+}
+
+.ds-navigation__host:hover::before,
+.ds-navigation__language:hover::before {
+  background: var(--color-bg-hover);
+}
+
+.ds-navigation__language {
+  display: flex;
+  color: var(--color-text);
+}
+
+.ds-navigation__globe-icon {
+  display: block;
+}
+
+/* Profile pill — 81×38, inside stroke */
+.ds-navigation .ds-navigation__menu {
+  position: relative;
+  box-sizing: border-box;
+  width: calc(var(--spacing) * 20.25);
+  height: calc(var(--spacing) * 9.5);
+  background: var(--color-surface);
+  border: var(--border-width-thin) solid var(--color-border-subtle);
+  border-radius: var(--radius-full);
+  color: var(--color-text);
+}
+
+/* Hover (plan rev 3, Q-11): only the background changes. */
+.ds-navigation .ds-navigation__menu:hover {
+  background: var(--color-bg-hover);
+}
+
+/* Hamburger at 12, 13.5 (line stroke included) */
+.ds-navigation__menu-icon {
+  position: absolute;
+  top: calc(var(--spacing) * 3.375 - var(--border-width-thin));
+  left: calc(var(--spacing) * 3 - var(--border-width-thin));
+  display: block;
+}
+
+/* Avatar group at 42, 2 */
+.ds-navigation__avatar {
+  position: absolute;
+  top: calc(var(--spacing) * 0.5 - var(--border-width-thin));
+  left: calc(var(--spacing) * 10.5 - var(--border-width-thin));
+  display: block;
+}
+
+.ds-navigation__avatar-bg {
+  color: var(--color-text-secondary);
+}
+
+.ds-navigation__avatar-person {
+  color: var(--color-surface);
+}
+
+.ds-navigation__avatar-dot {
+  color: var(--color-primary);
+  stroke: var(--color-surface);
+}

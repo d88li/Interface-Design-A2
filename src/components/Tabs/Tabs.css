@@ -96,3 +96,63 @@
 }
 
 .ds-tabs--sm .ds-tabs__tab { padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3); }
+
+/* Line style — Figma "Underline Tabs" 229:2085 / 229:2087 / 229:2082 / 229:2083 (docs/plans/components/Tabs.md rev 1).
+   Selected = Figma Default; unselected hover and press = Figma Hover / Pressed; keyboard focus = Figma Focus ring. */
+.ds-tabs--line .ds-tabs__tab {
+  font-family: var(--font-type-body-copy-14pt-regular);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-14pt-regular);
+  line-height: normal;
+  color: var(--color-tab-inactive);
+}
+
+.ds-tabs--line .ds-tabs__tab:disabled { color: var(--color-text-disabled); }
+
+.ds-tabs--line .ds-tabs__tab[aria-selected="true"] { color: var(--color-text); }
+
+.ds-tabs--line .ds-tabs__tab:not([aria-selected="true"]):not(:disabled):is(:hover, :active) {
+  color: var(--color-tab-hover);
+}
+
+/* Horizontal: no side padding, tabs 6 spacing units apart, label then 4 units then the underline. */
+.ds-tabs--line.ds-tabs--horizontal .ds-tabs__list { gap: calc(var(--spacing) * 6); }
+
+.ds-tabs--line.ds-tabs--horizontal .ds-tabs__tab {
+  padding: 0 0 calc(var(--spacing) * 4.5);
+}
+
+/* Underline as wide as the label, resting on the row line. */
+.ds-tabs--line.ds-tabs--horizontal .ds-tabs__tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(var(--spacing) * 0.5);
+}
+
+.ds-tabs--line .ds-tabs__tab[aria-selected="true"]::after { background: var(--color-text); }
+
+.ds-tabs--line.ds-tabs--horizontal .ds-tabs__tab:not([aria-selected="true"]):not(:disabled):is(:hover, :active)::after {
+  background: var(--color-tab-hover);
+}
+
+/* Focus ring: dark outer ring and light inner ring, drawn around the tab so nothing moves.
+   It reaches 4 spacing units above and beside the label and half a unit below the underline. */
+.ds-tabs--line .ds-tabs__tab:focus-visible { outline: none; }
+
+.ds-tabs--line .ds-tabs__tab:focus-visible::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--spacing) * -4);
+  left: calc(var(--spacing) * -4);
+  right: calc(var(--spacing) * -4);
+  bottom: calc(var(--spacing) * -0.5);
+  border-radius: var(--radius-md);
+  box-shadow:
+    inset 0 0 0 calc(var(--spacing) * 0.5) var(--color-focus-ring),
+    inset 0 0 0 var(--spacing) var(--color-focus-ring-inner);
+  pointer-events: none;
+}

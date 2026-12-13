@@ -1,10 +1,10 @@
 ---
 kind: tokens
-revision: 2
+revision: 8
 status: approved
 source_url: https://www.figma.com/design/oyqfXIYhbYimPGmpuYbfyR/Airbnb-UI-Kit--Community-?node-id=245-3518
 palette_hash: 14b2f3218e67b144da3e618d77ae3215a61683c1e0ec6cc5a7356897729897f4
-content_hash: 4bb67ab4416948a3524551f76fe5e4e7829f428c50ae2e502ca1b523b4806457
+content_hash: c1ac969c2565654b3361708f3e93a887bc2fc8927e8d610798a283efa80bc970
 open_questions: 0
 ---
 # 학생 색 역할 제안
@@ -41,6 +41,14 @@ open_questions: 0
 | focus-ring-inner | neutral-04 | 238:2153 | #D3D3D3 | Primary Buttons Focus inner 2px border (238:2181/2184) (Button plan Q-02) |
 | bg-disabled | neutral-03 | 238:2153 | #DDDDDD | Primary Buttons Disabled/Loading fill (238:2186/2158/2168/2174). Same value as border, different role (Button plan Q-02) |
 | loading-dot | neutral-02 | 238:2153 | #EBEBEB | First dot of the Loading ellipses asset (238:2168/2174) (Button plan Q-03) |
+| border-subtle | neutral-02 | 8:297 | #EBEBEB | Main Navigation search pill and profile pill outlines, search pill dividers (27:9260, I8:194;6:747). Same value as loading-dot, different role (Navigation plan Q-05) |
+| text-placeholder | neutral-08 | 8:297 | #5E5E5E | Main Navigation "Add guests" text (I27:9260;27:9206) (Navigation plan Q-06) |
+| bg-hover | neutral-01 | 245:3518 | #F7F7F7 | Hover background for Navigation buttons, chosen by the student in chat (Figma "Neutral 01"; Figma draws no hover state) (Navigation plan Q-10) |
+| tab-inactive | neutral-07 | 245:3518 | #717171 | Unselected tab text at rest; no Figma Line=Off variant, student chose Neutral 07 for contrast (Tabs plan Q-05/Q-06) |
+| tab-hover | neutral-06 | 245:3518 | #B0B0B0 | Underline Tabs Hover/Pressed text and underline (229:2087, 229:2082) (Tabs plan Q-06) |
+| image-placeholder | neutral-06 | 245:3518 | #B0B0B0 | Card picture placeholder before a photo loads (Card 238:2494 image 238:2495, 238:2379 image 238:2380) (Card plan Q-04) |
+| text-link | link | 245:3518 | #004CC4 | Legal Link text and focus ring (Links 238:2329, 238:2331); Figma variable "Link" (Link plan Q-02) |
+| control-active | shade-02 | 245:3518 | #222222 | Radio Button hover outline and checked fill (157:2619, 157:2718, 213:1527, 157:2633, 157:2711). Same value as text, different role (RadioButton plan Q-02) |
 <!-- token-mappings:end -->
 
 <!-- token-contrast:start -->
@@ -56,6 +64,12 @@ Normal text needs 4.5:1; disabled text is exempt. Colors are never adjusted auto
 | text-disabled | bg | 1.78:1 | disabled (exempt) |
 | text-disabled | surface | 1.78:1 | disabled (exempt) |
 | text-disabled | surface-raised | 1.78:1 | disabled (exempt) |
+| text-placeholder | bg | 6.48:1 | pass |
+| text-placeholder | surface | 6.48:1 | pass |
+| text-placeholder | surface-raised | 6.48:1 | pass |
+| text-link | bg | 7.42:1 | pass |
+| text-link | surface | 7.42:1 | pass |
+| text-link | surface-raised | 7.42:1 | pass |
 | on-primary | primary | 3.52:1 | warning |
 | on-primary | primary-hover | 3.51:1 | warning |
 | on-primary | primary-active | 4.80:1 | pass |
